@@ -99,7 +99,7 @@ const endPoint = [
         <g id="g-grid" stroke="rgba(255,255,255,.07)">
           {gridLines.map((y) => <line x1={L} x2={R} y1={y} y2={y} />)}
         </g>
-        <g id="g-dots" fill="#4a6396">
+        <g id="g-dots" fill="#789c8e">
           {
             dots.map((dot) => (
               <circle
@@ -117,7 +117,7 @@ const endPoint = [
           id="g-line"
           d={pathD}
           fill="none"
-          stroke="#c9a227"
+          stroke="#c8a66a"
           stroke-width="3.2"
           stroke-linecap="round"
         ></path>
@@ -126,10 +126,10 @@ const endPoint = [
           cx={endPoint[0]}
           cy={endPoint[1]}
           r="6.5"
-          fill="#c9a227"
+          fill="#c8a66a"
         ></circle>
         <g font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="15">
-          <text x="24" y="40" fill="#a9b4c8">
+          <text x="24" y="40" fill="#c2d2cb">
             {content.hero.chart.noiseLabel}
           </text>
           <text
@@ -137,7 +137,7 @@ const endPoint = [
             x="1052"
             y="44"
             text-anchor="end"
-            fill="#c9a227"
+            fill="#e2c893"
             font-weight="600"
           >
             {content.hero.chart.signalLabel}

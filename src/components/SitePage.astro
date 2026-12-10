@@ -4,6 +4,8 @@ import Header from './layout/Header.astro';
 import Footer from './layout/Footer.astro';
 import HeroCentered from './sections/HeroCentered.astro';
 import CapabilitiesStrip from './sections/CapabilitiesStrip.astro';
+import WorkShowcase from './sections/WorkShowcase.astro';
+import TeamPreview from './sections/TeamPreview.astro';
 import ServiceDeepDive from './sections/ServiceDeepDive.astro';
 import Services from './sections/Services.astro';
 import Enterprise from './sections/Enterprise.astro';
@@ -21,8 +23,9 @@ import Process from './sections/Process.astro';
 import VisualGalleryShowcase from './sections/VisualGalleryShowcase.astro';
 import LegalContent from './sections/LegalContent.astro';
 import Arrow from './ui/Arrow.astro';
+import FloatingContact from './ui/FloatingContact.astro';
 import { experience, pageContent, routes, type PageId } from '../data/experience';
-import type { SiteContent } from '../data/site';
+import { buildWhatsappUrl, type SiteContent } from '../data/site';
 import ServiceTracks from './sections/ServiceTracks.astro';
 import Development from './sections/Development.astro';
 import Team from './sections/Team.astro';
@@ -46,18 +49,24 @@ const homeMetrics = [
       : 'Data & software track record',
   },
   {
-    value: '100%',
+    value: '−70%',
     label: es
-      ? 'Código y modelos propios'
-      : 'Owned code & data models',
+      ? 'Menos tiempo en tareas manuales'
+      : 'Less time on manual tasks',
   },
   {
-    value: 'Costa Rica',
+    value: '100%',
     label: es
-      ? 'Operación para CR y EE. UU.'
-      : 'Serving Costa Rica & US',
+      ? 'Propiedad de su código y datos'
+      : 'Ownership of code & data',
   },
 ];
+
+const closingWaHref = buildWhatsappUrl(
+  es
+    ? 'Hola, quiero agendar un diagnóstico de 15 minutos para mi empresa.'
+    : 'Hi, I would like to schedule a 15-minute assessment for my business.'
+);
 ---
 
 <BaseLayout content={content}>
@@ -66,33 +75,36 @@ const homeMetrics = [
     {
       page === 'home' ? (
         <HeroCentered
-          bg="navy"
-          bgEffect="grid-scan"
+          bg="ivory"
           locale={content.locale}
+          eyebrow={
+            es
+              ? 'Consultoría de Datos, Automatización y Software · CR & EE. UU.'
+              : 'Data, Automation & Custom Software · CR & US'
+          }
           title={
             es
-              ? 'De la información a la acción.'
-              : 'From information to action.'
+              ? 'Ahorre horas de trabajo y decida con datos claros.'
+              : 'Save hours every week and decide with clear data.'
           }
           subtitle={
             es
-              ? 'Unificamos sus datos, automatizamos procesos y creamos software a medida para decidir con claridad.'
-              : 'We unify your data, automate workflows, and build custom software so you can decide with clarity.'
+              ? 'Ordenamos la información de su empresa, automatizamos procesos repetitivos y creamos herramientas a la medida para que su equipo trabaje mejor y venda más.'
+              : 'We organize your company data, automate repetitive workflows, and build custom tools so your team works faster and grows with clarity.'
           }
           primary={{
-            label: es ? 'Conversemos · Diagnóstico 15 min' : 'Let’s talk · 15-min assessment',
+            label: es ? 'Agendar diagnóstico gratis (15 min)' : 'Book free 15-min assessment',
             href: routes[content.locale].contact,
           }}
           secondary={{
-            label: text.explore,
-            href: routes[content.locale].services,
+            label: es ? 'Ver ejemplos y soluciones' : 'See work & solutions',
+            href: '#ejemplos',
           }}
           metrics={homeMetrics}
         />
       ) : (
         <HeroCentered
-          bg="navy"
-          bgEffect="static"
+          bg="ivory"
           compact
           locale={content.locale}
           breadcrumbs={[
@@ -127,12 +139,9 @@ const homeMetrics = [
       page === 'home' && (
         <>
           <CapabilitiesStrip content={content} />
-          <VisualGalleryShowcase
-            content={content}
-            showGallery={false}
-            showStack
-          />
+          <WorkShowcase content={content} />
           <SignalChart content={content} />
+          <TeamPreview content={content} />
           <DataFlow content={content} />
           <Method content={content} compact />
         </>
@@ -143,6 +152,7 @@ const homeMetrics = [
         <>
           <ServiceTracks content={content} initialTab="all" />
           <ServiceDeepDive content={content} defaultTabId="web-dev" />
+          <WorkShowcase content={content} />
           <VisualGalleryShowcase
             content={content}
             showGallery
@@ -216,17 +226,60 @@ const homeMetrics = [
               </span>
               <h2>
                 {es
-                  ? 'Una buena solución empieza con una conversación.'
-                  : 'A good solution starts with a conversation.'}
+                  ? '¿Listo para ahorrar tiempo y decidir con claridad?'
+                  : 'Ready to save time and decide with clarity?'}
               </h2>
+              <p class="closing-cta-sub">
+                {es
+                  ? 'Conversemos 15 minutos sin costo. En 48 horas recibe una propuesta clara con alcance e inversión fija.'
+                  : 'Let’s talk for 15 minutes at no cost. Within 48 hours you get a clear fixed-scope proposal.'}
+              </p>
             </div>
-            <a class="btn btn-gold" href={routes[content.locale].contact}>
-              {text.contact} <Arrow />
-            </a>
+            <div class="closing-cta-actions">
+              <a class="btn btn-gold" href={routes[content.locale].contact}>
+                {es ? 'Solicitar diagnóstico' : 'Request assessment'} <Arrow />
+              </a>
+              <a
+                class="btn btn-line"
+                href={closingWaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {es ? 'Escribir por WhatsApp' : 'Chat on WhatsApp'}
+              </a>
+            </div>
           </div>
         </section>
       )
     }
   </main>
   <Footer content={content} />
+  {page !== 'contact' && <FloatingContact locale={content.locale} />}
 </BaseLayout>
+
+<style>
+  .closing-cta-sub {
+    margin-top: 10px;
+    color: var(--on-navy-muted);
+    max-width: 48ch;
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .closing-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .closing-cta-actions {
+      width: 100%;
+      flex-direction: column;
+    }
+    .closing-cta-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

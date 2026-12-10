@@ -9,7 +9,7 @@ html {
 body {
   background-color: var(--bg);
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(201, 162, 39, 0.055), transparent 55%),
+    radial-gradient(circle at 50% 0%, rgba(200, 166, 106, 0.1), transparent 52%),
     linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
@@ -283,40 +283,41 @@ body {
   gap: 10px;
   font-family: var(--f-code);
   font-size: 0.74rem;
-  color: var(--on-navy-muted);
+  color: var(--muted);
   margin-bottom: 18px;
-  background: rgba(12, 25, 49, 0.72);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 5px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5px 14px;
   border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(18, 53, 42, 0.04);
 }
 
 .breadcrumbs a {
   text-decoration: none;
-  color: var(--on-navy);
+  color: var(--forest);
+  font-weight: 500;
 }
 
 .breadcrumbs a:hover {
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 /* Interactive Signal Chart Showcase Section */
 .signal-chart-section {
   content-visibility: auto;
   contain-intrinsic-size: auto 560px;
-  background-color: var(--navy);
+  background-color: var(--forest);
   background-image:
-    radial-gradient(circle at 80% 20%, rgba(201, 162, 39, 0.14), transparent 45%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    radial-gradient(circle at 80% 20%, rgba(200, 166, 106, 0.16), transparent 48%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 100% 100%, 44px 44px, 44px 44px;
   color: var(--on-navy);
   border-block: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .signal-chart-section .section-label {
-  color: var(--gold);
+  color: var(--gold-light);
 }
 
 .signal-chart-header {
@@ -349,18 +350,18 @@ body {
   content-visibility: auto;
   contain-intrinsic-size: auto 560px;
   position: relative;
-  background-color: var(--navy);
+  background-color: var(--forest);
   background-image:
-    radial-gradient(circle at 15% 15%, rgba(201, 162, 39, 0.12), transparent 45%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    radial-gradient(circle at 15% 15%, rgba(200, 166, 106, 0.14), transparent 45%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 100% 100%, 40px 40px, 40px 40px;
   color: var(--on-navy);
   border-block: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .flow-section .section-label {
-  color: var(--gold);
+  color: var(--gold-light);
 }
 
 .flow-header h2 {
@@ -369,16 +370,16 @@ body {
 
 /* Contact Overrides */
 .contact {
-  background-color: var(--navy);
+  background-color: var(--forest);
   background-image:
-    radial-gradient(circle at 10% 80%, rgba(201, 162, 39, 0.12), transparent 50%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    radial-gradient(circle at 10% 80%, rgba(200, 166, 106, 0.14), transparent 50%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 100% 100%, 44px 44px, 44px 44px;
 }
 
 .contact .section-label {
-  color: var(--gold);
+  color: var(--gold-light);
 }
 
 .contact-sig-banner {

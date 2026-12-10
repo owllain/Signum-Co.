@@ -249,12 +249,12 @@ export interface FounderQuoteProps {
   quote: string;
   authorName: string;
   authorRole: string;
-  avatarImg: string;
+  avatarImg?: string;
   secondaryQuote?: {
     quote: string;
     authorName: string;
     authorRole: string;
-    avatarImg: string;
+    avatarImg?: string;
   };
 }
 
@@ -279,7 +279,7 @@ export function FounderQuote({
         <p className="fb-quote-text">"{quote}"</p>
       </Blockquote>
       <figcaption className="fb-quote-figcaption">
-        <Avatar rounded size="xs" img={avatarImg} alt={authorName} />
+        {avatarImg && <Avatar rounded size="xs" img={avatarImg} alt={authorName} />}
         <div className="fb-quote-cite-group">
           <cite className="fb-quote-cite-name">{authorName}</cite>
           <cite className="fb-quote-cite-role">{authorRole}</cite>

@@ -1,5 +1,5 @@
 ---
-// CapabilitiesStrip — Chunked Two-Pillar Executive Architecture (Miller's Law + Hick's Law)
+// CapabilitiesStrip — Commercial-First Two-Pillar Architecture with Clean Icons
 import type { SiteContent } from '../../data/site';
 import { routes } from '../../data/experience';
 import { FounderQuote } from '../interactive/FlowbitePrimitives';
@@ -15,108 +15,124 @@ const r = routes[content.locale];
 const pillars = es
   ? [
       {
-        code: 'PILAR 01 · INTELIGENCIA Y DATOS',
-        lead: 'Kevin Arroyo',
-        title: 'Datos confiables para decidir',
+        code: '01 · DATOS Y DECISIONES',
+        lead: 'Lidera Kevin Arroyo',
+        title: 'Claridad para decidir y hacer crecer sus ventas',
         subtitle:
-          'Indicadores conciliados y visibilidad comercial en tiempo real.',
-        ctaLabel: 'Explorar Datos y Analítica',
+          'Deje de perder horas armando reportes manuales. Tenga una sola versión real de sus números cada mañana.',
+        ctaLabel: 'Explorar soluciones de Datos y BI',
         ctaHref: r.enterprise,
+        icon: 'chart',
         items: [
           {
-            title: 'Dashboards en Dataverse, Power BI y Tableau',
+            title: 'Reportes ejecutivos listos solos cada semana',
             description:
-              'Tableros ejecutivos con KPIs conciliados para dirección, finanzas y ventas.',
+              'Vea ventas, márgenes, cobros e inventario en tiempo real sin hojas de Excel que se contradicen.',
+            tools: ['Power BI', 'Tableau', 'Dataverse'],
           },
           {
-            title: 'Fuentes unificadas en la nube',
+            title: 'Toda la información de su empresa en un solo lugar',
             description:
-              'Consolidamos ERP, CRM y hojas de cálculo en Snowflake, BigQuery o SQL.',
+              'Conectamos facturación, CRM y sistemas dispersos para que dirección y finanzas hablen el mismo idioma.',
+            tools: ['SQL', 'Snowflake', 'BigQuery'],
           },
           {
-            title: 'Atribución comercial y modelos predictivos',
+            title: 'Sepa qué campañas y canales realmente venden',
             description:
-              'Medición GA4/GTM de embudos y proyecciones de demanda en Python.',
+              'Medimos de dónde viene cada consulta y venta para invertir presupuesto donde sí hay retorno.',
+            tools: ['GA4 / GTM', 'Atribución', 'Python'],
           },
         ],
       },
       {
-        code: 'PILAR 02 · INGENIERÍA Y OPERACIÓN',
-        lead: 'Enrique Cascante',
-        title: 'Software y automatización sin fricción',
+        code: '02 · OPERACIÓN Y SOFTWARE',
+        lead: 'Lidera Enrique Cascante',
+        title: 'Menos trabajo manual y procesos que fluyen solos',
         subtitle:
-          'Sistemas a medida y flujos automáticos que eliminan trabajo manual.',
+          'Eliminamos cuellos de botella, correos perdidos y doble digitación con automatizaciones y sistemas hechos a su medida.',
         ctaLabel: 'Explorar Desarrollo y Automatización',
         ctaHref: r.development,
+        icon: 'workflow',
         items: [
           {
-            title: 'Aplicaciones a medida en .NET, React y SQL',
+            title: 'Aprobaciones y tareas repetitivas en piloto automático',
             description:
-              'Sistemas internos, expedientes digitales y portales con roles y auditoría.',
+              'Automatizamos solicitudes, facturas, alertas y seguimiento documental para ahorrar horas cada semana.',
+            tools: ['Power Automate', 'RPA Desktop', 'Microsoft 365'],
           },
           {
-            title: 'Microsoft 365, Power Platform y bots RPA',
+            title: 'Herramientas internas hechas para su operación',
             description:
-              'Flujos con Power Automate, bots RPA Desktop, Power Apps y SharePoint SPFx.',
+              'Creamos portales, expedientes digitales y aplicaciones a medida con roles, permisos y trazabilidad.',
+            tools: ['.NET / C#', 'React', 'SQL Server'],
           },
           {
-            title: 'Integraciones y portales B2B',
+            title: 'Sus sistemas conectados sin copiar y pegar',
             description:
-              'Conexión bidireccional entre CRM/ERP y plataformas web de alto rendimiento.',
+              'Integramos su ERP, CRM y sitio web para que los datos viajen seguros y sin errores humanos.',
+            tools: ['APIs REST', 'Power Apps', 'SharePoint SPFx'],
           },
         ],
       },
     ]
   : [
       {
-        code: 'PILLAR 01 · DATA & INTELLIGENCE',
-        lead: 'Kevin Arroyo',
-        title: 'Trusted data for decisions',
+        code: '01 · DATA & DECISIONS',
+        lead: 'Led by Kevin Arroyo',
+        title: 'Clarity to decide faster and grow revenue',
         subtitle:
-          'Reconciled KPIs and real-time commercial visibility.',
-        ctaLabel: 'Explore Data & Analytics',
+          'Stop losing hours to manual reporting. Get one reliable, up-to-date view of your business every morning.',
+        ctaLabel: 'Explore Data & BI solutions',
         ctaHref: r.enterprise,
+        icon: 'chart',
         items: [
           {
-            title: 'Dataverse, Power BI & Tableau dashboards',
+            title: 'Executive reports that update themselves',
             description:
-              'Executive dashboards with reconciled KPIs for leadership, finance, and sales.',
+              'Track sales, margins, cash flow, and inventory in real time without conflicting spreadsheets.',
+            tools: ['Power BI', 'Tableau', 'Dataverse'],
           },
           {
-            title: 'Unified cloud data sources',
+            title: 'All your company data in one place',
             description:
-              'Consolidate ERP, CRM, and spreadsheets into Snowflake, BigQuery, or SQL.',
+              'We unify ERP, CRM, and scattered files so leadership and finance work from the exact same numbers.',
+            tools: ['SQL', 'Snowflake', 'BigQuery'],
           },
           {
-            title: 'Revenue attribution & predictive models',
+            title: 'Know which campaigns actually bring clients',
             description:
-              'GA4/GTM funnel tracking and demand forecasting models in Python.',
+              'Measure every step from click to closed sale so your marketing budget goes where it pays off.',
+            tools: ['GA4 / GTM', 'Attribution', 'Python'],
           },
         ],
       },
       {
-        code: 'PILLAR 02 · ENGINEERING & OPERATIONS',
-        lead: 'Enrique Cascante',
-        title: 'Frictionless software and automation',
+        code: '02 · OPERATIONS & SOFTWARE',
+        lead: 'Led by Enrique Cascante',
+        title: 'Less manual work and smoother operations',
         subtitle:
-          'Custom systems and automated workflows that eliminate manual work.',
+          'We remove bottlenecks, lost emails, and double data entry with practical automations and custom tools.',
         ctaLabel: 'Explore Development & Automation',
         ctaHref: r.development,
+        icon: 'workflow',
         items: [
           {
-            title: 'Custom .NET, React & SQL applications',
+            title: 'Approvals and routine tasks on autopilot',
             description:
-              'Internal systems, digital case files, and portals with role-based permissions.',
+              'Automate requests, invoices, reminders, and document flows to save your team hours every week.',
+            tools: ['Power Automate', 'RPA Desktop', 'Microsoft 365'],
           },
           {
-            title: 'Microsoft 365, Power Platform & RPA bots',
+            title: 'Internal tools built around how you work',
             description:
-              'Power Automate workflows, Desktop RPA bots, Power Apps, and SharePoint SPFx.',
+              'Custom portals, digital case files, and business apps with clean role-based permissions.',
+            tools: ['.NET / C#', 'React', 'SQL Server'],
           },
           {
-            title: 'System integrations & B2B portals',
+            title: 'Connected platforms without copy-pasting',
             description:
-              'Two-way bridges across CRM/ERP and high-speed corporate web platforms.',
+              'Reliable two-way bridges between your ERP, CRM, and web tools to eliminate manual errors.',
+            tools: ['REST APIs', 'Power Apps', 'SharePoint SPFx'],
           },
         ],
       },
@@ -127,24 +143,46 @@ const pillars = es
   <div class="wrap">
     <div class="saas-cap-header">
       <span class="section-label">
-        {es ? 'Dos disciplinas · Una arquitectura' : 'Two disciplines · One architecture'}
+        {es ? 'Cómo ayudamos a su empresa' : 'How we help your business'}
       </span>
       <h2 id="cap-strip-heading">
         {
           es
-            ? '¿Qué necesita resolver hoy?'
-            : 'What do you need to solve today?'
+            ? 'Soluciones claras para ahorrar tiempo, ordenar procesos y crecer.'
+            : 'Clear solutions to save time, organize operations, and grow.'
         }
       </h2>
+      <p class="saas-cap-lead">
+        {
+          es
+            ? 'No vendemos tecnología por moda: implementamos herramientas prácticas que resuelven cuellos de botella reales en su operación diaria.'
+            : 'We do not sell hype: we implement practical tools that solve real daily bottlenecks in your business.'
+        }
+      </p>
     </div>
 
-    <!-- 2-Pillar Executive Bifurcation (Miller's Law + Hick's Law) -->
     <div class="saas-pillars-grid">
       {
         pillars.map((pillar) => (
           <article class="saas-pillar-card">
             <header class="saas-pillar-top">
               <div class="saas-pillar-meta">
+                <div class="saas-pillar-icon-wrap" aria-hidden="true">
+                  {pillar.icon === 'chart' ? (
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 3v18h18" />
+                      <path d="m7 14 4-4 3 3 6-7" />
+                      <circle cx="20" cy="6" r="1.5" fill="currentColor" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="7" height="6" rx="1.5" />
+                      <rect x="14" y="14" width="7" height="6" rx="1.5" />
+                      <path d="M10 7h4a3 3 0 0 1 3 3v4" />
+                      <path d="M6.5 10v4a3 3 0 0 0 3 3H14" />
+                    </svg>
+                  )}
+                </div>
                 <span class="saas-pillar-code">{pillar.code}</span>
                 <span class="saas-pillar-owner">{pillar.lead}</span>
               </div>
@@ -159,6 +197,11 @@ const pillars = es
                   <div>
                     <h4>{item.title}</h4>
                     <p>{item.description}</p>
+                    <div class="saas-tool-chips" aria-label={es ? 'Tecnologías utilizadas' : 'Technologies used'}>
+                      {item.tools.map((tool) => (
+                        <span>{tool}</span>
+                      ))}
+                    </div>
                   </div>
                 </li>
               ))}
@@ -175,21 +218,19 @@ const pillars = es
       }
     </div>
 
-    <!-- Flowbite Blockquote + Avatar Founder Quote -->
     <div class="saas-founder-quote-card">
       <FounderQuote
         quote={
           es
-            ? 'Construimos activos de datos, software en .NET y automatizaciones en Microsoft 365 que su equipo puede auditar y operar con total autonomía.'
-            : 'We build data assets, .NET software, and Microsoft 365 automations that your team can audit and operate with full autonomy.'
+            ? 'Cada tablero, sistema o automatización que construimos tiene un solo objetivo: devolverle tiempo a su equipo y darle control total, sin depender de nadie.'
+            : 'Every dashboard, system, or automation we build has one goal: giving your team time back and full control, with zero lock-in.'
         }
         authorName="Kevin Arroyo & Enrique Cascante"
         authorRole={
           es
-            ? 'Socios · 100% transferencia de código y modelos'
-            : 'Partners · 100% transfer of code and models'
+            ? 'Socios Directores · 100% propiedad de su código y datos'
+            : 'Managing Partners · 100% ownership of your code & data'
         }
-        avatarImg="/images/avatar-kevin.webp"
       />
     </div>
   </div>
@@ -197,12 +238,12 @@ const pillars = es
 
 <style>
   .saas-cap-section {
-    background: var(--surface);
+    background: var(--surface-elevated);
     border-bottom: 1px solid var(--line);
   }
 
   .saas-cap-header {
-    max-width: 720px;
+    max-width: 740px;
     margin-inline: auto;
     text-align: center;
     display: flex;
@@ -211,14 +252,15 @@ const pillars = es
   }
 
   .saas-cap-header h2 {
-    max-width: 24ch;
+    max-width: 26ch;
+    color: var(--forest);
   }
 
   .saas-cap-lead {
-    margin-top: 0.85rem;
+    margin-top: 0.9rem;
     color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 1.04rem;
+    line-height: 1.62;
     max-width: 58ch;
   }
 
@@ -226,28 +268,29 @@ const pillars = es
     margin-top: 2.75rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
   .saas-pillar-card {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(1.5rem, 3vw, 2.1rem);
-    border-radius: 16px;
-    background: var(--surface-elevated);
-    border: 1px solid var(--line-strong);
+    padding: clamp(1.6rem, 3vw, 2.25rem);
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
     box-shadow: var(--card-shadow);
-    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
   }
 
   .saas-pillar-card:hover {
-    border-color: rgba(201, 162, 39, 0.55);
+    border-color: var(--gold);
+    transform: translateY(-3px);
     box-shadow: var(--card-shadow-hover);
   }
 
   .saas-pillar-top {
-    padding-bottom: 1.25rem;
+    padding-bottom: 1.35rem;
     border-bottom: 1px solid var(--line);
   }
 
@@ -255,9 +298,19 @@ const pillars = es
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .saas-pillar-icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--forest);
+    color: var(--gold-light);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
   }
 
   .saas-pillar-code {
@@ -267,11 +320,12 @@ const pillars = es
     letter-spacing: 0.08em;
     color: var(--gold-ink);
     background: var(--gold-soft);
-    padding: 0.28rem 0.6rem;
-    border-radius: 6px;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
   }
 
   .saas-pillar-owner {
+    margin-left: auto;
     font-family: var(--f-code);
     font-size: 0.72rem;
     color: var(--muted);
@@ -279,31 +333,31 @@ const pillars = es
 
   .saas-pillar-top h3 {
     font-family: var(--f-display);
-    font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+    font-size: clamp(1.38rem, 2.2vw, 1.7rem);
     line-height: 1.2;
-    color: var(--fg);
-    margin-bottom: 0.5rem;
+    color: var(--forest);
+    margin-bottom: 0.55rem;
   }
 
   .saas-pillar-sub {
-    font-size: 0.9rem;
-    line-height: 1.55;
+    font-size: 0.94rem;
+    line-height: 1.58;
     color: var(--muted);
     margin: 0;
   }
 
   .saas-pillar-list {
     list-style: none;
-    padding: 1.25rem 0;
+    padding: 1.4rem 0;
     margin: 0;
     display: grid;
-    gap: 1.1rem;
+    gap: 1.25rem;
   }
 
   .saas-pillar-list li {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 0.85rem;
+    gap: 0.9rem;
     align-items: start;
   }
 
@@ -311,31 +365,48 @@ const pillars = es
     font-family: var(--f-code);
     font-size: 0.7rem;
     font-weight: 600;
-    color: var(--gold-ink);
-    background: rgba(201, 162, 39, 0.12);
-    border: 1px solid rgba(201, 162, 39, 0.3);
-    padding: 0.2rem 0.48rem;
-    border-radius: 5px;
+    color: var(--forest);
+    background: var(--surface-elevated);
+    border: 1px solid var(--line-strong);
+    padding: 0.24rem 0.52rem;
+    border-radius: 6px;
     margin-top: 0.12rem;
   }
 
   .saas-pillar-list h4 {
     font-family: var(--f-body);
-    font-size: 0.96rem;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--fg);
-    margin: 0 0 0.25rem;
+    margin: 0 0 0.28rem;
   }
 
   .saas-pillar-list p {
-    font-size: 0.84rem;
-    line-height: 1.5;
+    font-size: 0.88rem;
+    line-height: 1.55;
     color: var(--muted);
     margin: 0;
   }
 
+  .saas-tool-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.55rem;
+  }
+
+  .saas-tool-chips span {
+    font-family: var(--f-code);
+    font-size: 0.68rem;
+    color: var(--gold-ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
   .saas-pillar-footer {
-    padding-top: 1rem;
+    padding-top: 1.1rem;
     border-top: 1px solid var(--line);
     margin-top: auto;
   }
@@ -345,15 +416,15 @@ const pillars = es
     align-items: center;
     gap: 0.5rem;
     font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--gold-ink);
+    font-size: 0.92rem;
+    color: var(--forest);
     text-decoration: none;
     transition: color 150ms ease, gap 150ms ease;
   }
 
   .saas-pillar-cta:hover {
-    color: var(--fg);
-    gap: 0.75rem;
+    color: var(--gold-ink);
+    gap: 0.8rem;
   }
 
   .saas-founder-quote-card {
@@ -363,6 +434,10 @@ const pillars = es
   @media (max-width: 900px) {
     .saas-pillars-grid {
       grid-template-columns: 1fr;
+    }
+    .saas-pillar-owner {
+      margin-left: 0;
+      width: 100%;
     }
   }
 </style>

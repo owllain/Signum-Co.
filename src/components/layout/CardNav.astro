@@ -176,10 +176,10 @@ function isCurrentOrSection(href: string, current: string): boolean {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(6, 12, 24, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(250, 248, 244, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
   }
 
   .card-nav-bar {
@@ -199,18 +199,18 @@ function isCurrentOrSection(href: string, current: string): boolean {
   .card-nav-brand {
     display: inline-flex;
     align-items: center;
-    color: #ffffff;
+    color: var(--forest);
     text-decoration: none;
     flex-shrink: 0;
     transition: opacity 150ms ease;
   }
 
   .card-nav-brand:hover {
-    opacity: 0.92;
+    opacity: 0.85;
   }
 
   .card-nav-brand b {
-    color: var(--gold);
+    color: var(--gold-ink);
     font-weight: 700;
   }
 
@@ -227,28 +227,29 @@ function isCurrentOrSection(href: string, current: string): boolean {
     gap: 0.25rem;
     padding: 0.28rem;
     border-radius: 999px;
-    background: rgba(14, 25, 45, 0.68);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--surface-elevated);
+    border: 1px solid var(--line);
   }
 
   .card-nav-link {
-    padding: 0.45rem 0.85rem;
+    padding: 0.45rem 0.9rem;
     border-radius: 999px;
-    color: var(--on-navy-muted);
+    color: var(--muted);
     text-decoration: none;
-    font: 500 0.85rem/1.2 var(--f-body);
+    font: 500 0.86rem/1.2 var(--f-body);
     white-space: nowrap;
     transition: color 150ms ease, background-color 150ms ease;
   }
 
   .card-nav-link:hover {
-    color: var(--fg);
-    background: rgba(255, 255, 255, 0.05);
+    color: var(--forest);
+    background: rgba(255, 255, 255, 0.72);
   }
 
   .card-nav-link.is-active {
-    color: var(--gold-ink);
-    background: rgba(201, 162, 39, 0.13);
+    color: var(--forest);
+    background: var(--surface);
+    box-shadow: 0 2px 6px rgba(18, 53, 42, 0.08);
     font-weight: 600;
   }
 
@@ -260,37 +261,36 @@ function isCurrentOrSection(href: string, current: string): boolean {
     flex-shrink: 0;
   }
 
-  /* Von Restorff Primary Conversion CTA */
+  /* Von Restorff Primary Conversion CTA — Deep Forest Green + Champagne Dot */
   .card-nav-cta {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 40px;
-    padding: 0.5rem 1rem;
+    min-height: 42px;
+    padding: 0.52rem 1.1rem;
     border-radius: 999px;
-    background: var(--gold);
-    color: #161209;
-    border: 1px solid var(--gold);
+    background: var(--forest);
+    color: var(--on-navy);
+    border: 1px solid var(--forest);
     font: 600 0.86rem/1 var(--f-body);
     text-decoration: none;
     white-space: nowrap;
-    box-shadow: 0 6px 20px -6px rgba(201, 162, 39, 0.5);
+    box-shadow: 0 8px 20px -8px rgba(18, 53, 42, 0.45);
     transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
   }
 
   .card-nav-cta:hover {
-    background: var(--gold-hover);
-    border-color: var(--gold-hover);
-    color: #161209;
+    background: var(--forest-hover);
+    border-color: var(--forest-hover);
+    color: #ffffff;
     transform: translateY(-1px);
   }
 
   .card-nav-cta-dot {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: #161209;
-    opacity: 0.75;
+    background: var(--gold);
   }
 
   /* Mega-Panel Disclosure Button */
@@ -300,12 +300,12 @@ function isCurrentOrSection(href: string, current: string): boolean {
     align-items: center;
     justify-content: space-between;
     gap: 0.6rem;
-    min-height: 40px;
-    padding: 0.5rem 0.85rem;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.03);
+    min-height: 42px;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
     border-radius: 999px;
-    color: var(--on-navy-muted);
+    color: var(--fg);
     cursor: pointer;
     font: 500 0.84rem/1 var(--f-body);
     transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
@@ -318,8 +318,8 @@ function isCurrentOrSection(href: string, current: string): boolean {
   .card-nav-disclosure > summary:hover,
   .card-nav-disclosure[open] > summary {
     border-color: var(--gold);
-    color: var(--fg);
-    background: var(--surface);
+    color: var(--forest);
+    background: var(--surface-elevated);
   }
 
   .label-close {
@@ -369,12 +369,12 @@ function isCurrentOrSection(href: string, current: string): boolean {
     display: grid;
     grid-template-columns: 1.15fr 1fr 1fr;
     gap: 12px;
-    padding: 12px;
-    background: rgba(8, 16, 31, 0.98);
+    padding: 14px;
+    background: rgba(250, 248, 244, 0.98);
     backdrop-filter: blur(20px);
     border: 1px solid var(--line-strong);
     border-radius: 18px;
-    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 28px 64px rgba(18, 53, 42, 0.16);
     max-height: calc(100dvh - 100px);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -395,8 +395,8 @@ function isCurrentOrSection(href: string, current: string): boolean {
   }
 
   .card-nav-group:first-child {
-    background: linear-gradient(165deg, #162542 0%, #0e192d 100%);
-    border-color: rgba(201, 162, 39, 0.35);
+    background: linear-gradient(165deg, #f8f4ec 0%, #ffffff 100%);
+    border-color: rgba(200, 166, 106, 0.55);
   }
 
   .card-nav-badge {
@@ -426,7 +426,7 @@ function isCurrentOrSection(href: string, current: string): boolean {
   }
 
   .card-nav-group li + li {
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid var(--line);
   }
 
   .card-nav-group a {

@@ -3,7 +3,7 @@
 @font-face {
   font-family: 'Libre Caslon Text';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
   src: url('@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2') format('woff2');
 }
@@ -11,7 +11,7 @@
 @font-face {
   font-family: 'Libre Caslon Text';
   font-style: italic;
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
   src: url('@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-italic.woff2') format('woff2');
 }
@@ -19,7 +19,7 @@
 @font-face {
   font-family: 'Libre Caslon Text';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 700;
   src: url('@fontsource/libre-caslon-text/files/libre-caslon-text-latin-700-normal.woff2') format('woff2');
 }
@@ -27,7 +27,7 @@
 @font-face {
   font-family: 'Schibsted Grotesk';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
   src: url('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2') format('woff2');
 }
@@ -35,7 +35,7 @@
 @font-face {
   font-family: 'Schibsted Grotesk';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 500;
   src: url('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-500-normal.woff2') format('woff2');
 }
@@ -43,7 +43,7 @@
 @font-face {
   font-family: 'Schibsted Grotesk';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 600;
   src: url('@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2') format('woff2');
 }
@@ -51,7 +51,7 @@
 @font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
   src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
 }
@@ -216,11 +216,22 @@ main[id] {
 
 .btn-gold {
   background: var(--gold);
-  color: #17120a;
+  color: #14221d;
 }
 
 .btn-gold:hover {
   background: var(--gold-hover);
+}
+
+.btn-forest {
+  background: var(--forest);
+  color: var(--on-navy);
+  border-color: var(--forest);
+}
+
+.btn-forest:hover {
+  background: var(--forest-hover);
+  border-color: var(--forest-hover);
 }
 
 .btn-line {
@@ -278,7 +289,7 @@ main[id] {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #41557f;
+  background: var(--dot);
 }
 
 .legend-m .g i {
@@ -314,7 +325,7 @@ main[id] {
 }
 
 #sig circle.dot.pulled {
-  fill: #c9a227;
+  fill: var(--gold);
 }
 
 .hint-hero {
@@ -328,7 +339,7 @@ main[id] {
 }
 
 .sec-alt {
-  background: var(--surface);
+  background: var(--surface-elevated);
   border-block: 1px solid var(--line);
 }
 
@@ -840,7 +851,7 @@ main[id] {
 }
 
 .field input::placeholder {
-  color: #8c97ae;
+  color: #9cb5aa;
 }
 
 .field input:focus,
