@@ -24,4 +24,11 @@ Thumbs.db
 .vercel/
 .image-transfer/
 
+# Reference prototypes (excluded from git)
+p1/
+p2/
+Otras referencias NO SUBIR A GIT/
+
+
+
 
