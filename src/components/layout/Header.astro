@@ -1,7 +1,0 @@
----
-import CardNav from './CardNav.astro';
-import type { SiteContent } from '../../data/site';
-interface Props { content: SiteContent }
-const { content } = Astro.props;
----
-<CardNav currentPath={content.canonicalPath} locale={content.locale} />
