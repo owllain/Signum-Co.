@@ -1,0 +1,366 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, buildMailtoUrl, buildWhatsappUrl } from '../data/site';
+
+const defaultMessage = 'Hola, quisiera agendar un diagnóstico técnico de 15 minutos para mi empresa.';
+const defaultWa = buildWhatsappUrl(defaultMessage);
+const defaultMail = buildMailtoUrl('Diagnóstico técnico', defaultMessage);
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Solicite un diagnóstico técnico de 15 minutos con Signum & Co. Respuesta el mismo día hábil."
+  canonicalPath="/contacto/"
+>
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <h1 class="contact-title" data-split="hero">
+          Empiece con un diagnóstico técnico de 15 minutos.
+        </h1>
+        <p class="contact-lead">
+          Cuéntenos brevemente su contexto y elija si prefiere enviarlo por WhatsApp o correo. El mensaje queda redactado al instante; nada se envía hasta que usted lo confirme.
+        </p>
+
+        <dl class="direct-list">
+          <div>
+            <dt>WhatsApp</dt>
+            <dd>
+              <span class="direct-val">{SITE.contact.whatsappDisplay}</span>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy={SITE.contact.whatsappDisplay}
+              >
+                Copiar
+              </button>
+            </dd>
+          </div>
+          <div>
+            <dt>Correo</dt>
+            <dd>
+              <span class="direct-val">{SITE.contact.email}</span>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy={SITE.contact.email}
+              >
+                Copiar
+              </button>
+            </dd>
+          </div>
+          <div>
+            <dt>Ubicación</dt>
+            <dd>
+              <span class="direct-val">{SITE.location.city}, {SITE.location.country}</span>
+            </dd>
+          </div>
+        </dl>
+
+        <p class="contact-note">
+          Datos de contacto temporales de prueba configurables desde el módulo central del sitio.
+        </p>
+      </div>
+
+      <form
+        class="contact-form signal-edge"
+        data-contact-form
+        data-wa-digits={SITE.contact.whatsappDigits}
+        data-email={SITE.contact.email}
+        novalidate
+      >
+        <div class="field">
+          <label for="c-name">Nombre</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" placeholder="Su nombre" />
+        </div>
+
+        <div class="field">
+          <label for="c-company">Empresa u organización</label>
+          <input id="c-company" name="company" type="text" autocomplete="organization" placeholder="Nombre de la empresa" />
+        </div>
+
+        <div class="field">
+          <label for="c-area">Área principal de interés</label>
+          <select id="c-area" name="area">
+            <option value="">Diagnóstico general</option>
+            <option value="datos-bi">Ingeniería de datos e inteligencia comercial</option>
+            <option value="software-medida">Software empresarial a la medida</option>
+            <option value="automatizacion-rpa">Automatización de procesos e integraciones</option>
+            <option value="ia-aplicada">Inteligencia artificial aplicada</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="c-need">¿Qué desafío técnico o de negocio busca resolver? <span class="opt">(opcional)</span></label>
+          <textarea id="c-need" name="need" rows="3" placeholder="Ej. Consolidar reportes de ventas y finanzas, automatizar aprobaciones o conectar ERP con CRM."></textarea>
+        </div>
+
+        <div class="field">
+          <span class="preview-heading">Vista previa del mensaje</span>
+          <div class="preview-box" data-preview aria-live="polite">{defaultMessage}</div>
+        </div>
+
+        <div class="send-grid">
+          <a
+            href={defaultWa}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+            data-wa-link
+          >
+            Enviar por WhatsApp
+          </a>
+          <a
+            href={defaultMail}
+            class="btn btn-secondary"
+            data-mail-link
+          >
+            Enviar por correo
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const AREA_LABELS: Record<string, string> = {
+    'datos-bi': 'Ingeniería de datos e inteligencia comercial',
+    'software-medida': 'Software empresarial a la medida',
+    'automatizacion-rpa': 'Automatización de procesos e integraciones',
+    'ia-aplicada': 'Inteligencia artificial aplicada',
+  };
+
+  function initContact() {
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+    if (!form) return;
+
+    const waDigits = form.dataset.waDigits ?? '';
+    const email = form.dataset.email ?? '';
+    const nameEl = form.querySelector<HTMLInputElement>('#c-name');
+    const companyEl = form.querySelector<HTMLInputElement>('#c-company');
+    const areaEl = form.querySelector<HTMLSelectElement>('#c-area');
+    const needEl = form.querySelector<HTMLTextAreaElement>('#c-need');
+    const previewEl = form.querySelector<HTMLElement>('[data-preview]');
+    const waLink = form.querySelector<HTMLAnchorElement>('[data-wa-link]');
+    const mailLink = form.querySelector<HTMLAnchorElement>('[data-mail-link]');
+
+    // Preselect service from query param (?servicio=...)
+    const params = new URLSearchParams(window.location.search);
+    const preset = params.get('servicio');
+    if (preset && areaEl && AREA_LABELS[preset]) {
+      areaEl.value = preset;
+    }
+
+    const updateMessage = () => {
+      const name = nameEl?.value.trim() ?? '';
+      const company = companyEl?.value.trim() ?? '';
+      const areaKey = areaEl?.value ?? '';
+      const need = needEl?.value.trim() ?? '';
+
+      const lines = ['Hola, quisiera agendar un diagnóstico técnico de 15 minutos.'];
+      if (name) lines.push(`Nombre: ${name}`);
+      if (company) lines.push(`Empresa: ${company}`);
+      if (areaKey && AREA_LABELS[areaKey]) lines.push(`Línea de interés: ${AREA_LABELS[areaKey]}`);
+      if (need) lines.push(`Contexto: ${need}`);
+
+      const text = lines.join('\n');
+      if (previewEl) previewEl.textContent = text;
+      if (waLink) {
+        waLink.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(text)}`;
+      }
+      if (mailLink) {
+        const subject = company ? `Diagnóstico técnico — ${company}` : 'Diagnóstico técnico';
+        mailLink.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      }
+    };
+
+    [nameEl, companyEl, areaEl, needEl].forEach((el) => {
+      el?.addEventListener('input', updateMessage);
+      el?.addEventListener('change', updateMessage);
+    });
+
+    form.addEventListener('submit', (e) => e.preventDefault());
+    updateMessage();
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+      btn.onclick = () => {
+        const value = btn.dataset.copy ?? '';
+        const original = btn.textContent;
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(value).then(() => {
+            btn.textContent = 'Copiado';
+            setTimeout(() => {
+              btn.textContent = original;
+            }, 1500);
+          });
+        }
+      };
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initContact, { once: true });
+  } else {
+    initContact();
+  }
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .contact-info {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .contact-title {
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    line-height: 1.08;
+  }
+
+  .contact-lead {
+    color: var(--muted);
+    max-width: 46ch;
+  }
+
+  .direct-list {
+    margin: 1rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .direct-list > div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .direct-list dt {
+    font-size: 0.88rem;
+    color: var(--subtle);
+  }
+
+  .direct-list dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .direct-val {
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+
+  .copy-btn {
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--f-body);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: border-color 150ms var(--ease-std), color 150ms var(--ease-std);
+  }
+
+  .copy-btn:hover {
+    border-color: var(--signal);
+    color: var(--signal-ink);
+  }
+
+  .contact-note {
+    font-size: 0.82rem;
+    color: var(--subtle);
+  }
+
+  .contact-form {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .field label,
+  .preview-heading {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .opt {
+    color: var(--subtle);
+    font-weight: 400;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-strong);
+    background-color: var(--surface-inset);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 0.96rem;
+    line-height: 1.45;
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--subtle);
+  }
+
+  .preview-box {
+    border-left: 2px solid var(--signal);
+    background-color: var(--surface-inset);
+    padding: 0.85rem 1rem;
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    white-space: pre-line;
+    min-height: 4.5rem;
+  }
+
+  .send-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.35rem;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .send-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

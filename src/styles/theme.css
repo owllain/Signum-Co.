@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "open-props/easings";
+
+/*
+ * Signum & Co. v2 — Sistema de Diseño Único (DESIGN.md)
+ * avoid-ai-design-ignore: SD9
+ * Ground navy-matte (#07090f) + Oro Señal contenido (#c9a227) elegidos explícitamente por el brief de marca.
+ */
+
+@theme {
+  --font-display: "Cabinet Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Satoshi", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --color-ground: #07090f;
+  --color-surface: #0d111b;
+  --color-surface-elevated: #131927;
+  --color-ink: #eef1f7;
+  --color-muted: #9aa5ba;
+  --color-subtle: #7e8ba3;
+  --color-signal: #c9a227;
+  --color-signal-bright: #e0be52;
+  --color-signal-ink: #d8b649;
+  --color-slate-tech: #4a628a;
+}
+
+:root {
+  color-scheme: dark;
+
+  --ground: #07090f; /* avoid-ai-design-ignore: SD9 */
+  --surface: #0d111b;
+  --surface-elevated: #131927;
+  --surface-inset: #090c14;
+
+  --ink: #eef1f7;
+  --muted: #9aa5ba;
+  --subtle: #7e8ba3;
+
+  --line: rgba(238, 241, 247, 0.10);
+  --line-strong: rgba(238, 241, 247, 0.18);
+
+  --signal: #c9a227;
+  --signal-bright: #e0be52;
+  --signal-ink: #d8b649;
+  --signal-tint: rgba(201, 162, 39, 0.12);
+  --slate-tech: #4a628a;
+
+  --f-display: "Cabinet Grotesk", system-ui, -apple-system, sans-serif;
+  --f-body: "Satoshi", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  --max-w: 1180px;
+  --nav-h: 72px;
+
+  --ease-out-expo: var(--ease-out-4, cubic-bezier(0.16, 1, 0.3, 1));
+  --ease-std: var(--ease-2, cubic-bezier(0.2, 0, 0, 1));
+}
+
+@layer base {
+  html {
+    background-color: var(--ground); /* avoid-ai-design-ignore: SD9 */
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: calc(var(--nav-h) + 24px);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--ground); /* avoid-ai-design-ignore: SD9 */
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--f-display);
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+/* Container & vertical rhythm */
+.wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.2vw, 2rem);
+}
+
+.section {
+  padding-block: clamp(4.5rem, 8vw, 6.75rem);
+}
+
+.section-tight {
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+.section-band {
+  background-color: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+/* Signature subtle top hairline — strictly limited to 2-3 focal panels per page */
+.signal-edge {
+  position: relative;
+}
+
+.signal-edge::before {
+  content: "";
+  position: absolute;
+  inset-inline: 1px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 162, 39, 0.55) 32%,
+    rgba(224, 190, 82, 0.85) 50%,
+    rgba(201, 162, 39, 0.55) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Buttons — architectural 6px radius, no pill clutter, no stapled arrows */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--r-sm);
+  font-family: var(--f-body);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-std),
+    border-color 160ms var(--ease-std),
+    color 160ms var(--ease-std),
+    transform 140ms var(--ease-std);
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn-primary {
+  background-color: var(--signal);
+  color: #0b0e16;
+}
+
+.btn-primary:hover {
+  background-color: var(--signal-bright);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(238, 241, 247, 0.42);
+  background-color: rgba(238, 241, 247, 0.04);
+}
+
+.btn-ghost {
+  padding-inline: 0.4rem;
+  color: var(--muted);
+}
+
+.btn-ghost:hover {
+  color: var(--ink);
+}
+
+/* Tabular numbers for clean alignment */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--signal);
+  color: #0b0e16;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  border-radius: var(--r-sm);
+}
+
+/* GSAP SplitText line clip helper */
+.split-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Política de privacidad"
+  description="Criterios de privacidad y confidencialidad de datos en Signum & Co."
+  canonicalPath="/privacidad/"
+>
+  <section class="section">
+    <div class="wrap legal-doc">
+      <h1 class="legal-title">Política de privacidad y confidencialidad</h1>
+      <p class="legal-lead">
+        En {SITE.name} tratamos toda información compartida por clientes y prospectos bajo estrictos principios de confidencialidad y mínimo acceso, en concordancia con la Ley N.° 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales (Costa Rica).
+      </p>
+
+      <h2>1. Datos que recopilamos</h2>
+      <p>
+        Este sitio web no utiliza formularios que almacenen datos en servidores propios ni cookies publicitarias invasivas. Cuando usted inicia una conversación por WhatsApp o correo electrónico, únicamente recibimos los datos que decide enviar voluntariamente.
+      </p>
+
+      <h2>2. Confidencialidad en proyectos</h2>
+      <p>
+        Antes de acceder a bases de datos, repositorios o plataformas internas de un cliente, firmamos un acuerdo de confidencialidad (NDA) y operamos exclusivamente dentro de entornos autorizados con principio de mínimo privilegio.
+      </p>
+
+      <h2>3. Contacto sobre privacidad</h2>
+      <p>
+        Para consultas relacionadas con el manejo de información o solicitudes de eliminación, escriba a <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc {
+    max-width: 68ch;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .legal-title {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.08;
+  }
+
+  .legal-lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .legal-doc h2 {
+    margin-top: 1.25rem;
+    font-size: 1.35rem;
+  }
+
+  .legal-doc p {
+    color: var(--muted);
+  }
+
+  .legal-doc a {
+    color: var(--signal-ink);
+    text-decoration: underline;
+  }
+</style>

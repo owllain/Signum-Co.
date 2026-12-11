@@ -1,0 +1,144 @@
+---
+const rows = [
+  { label: 'Visitas al sitio', sub: 'Tráfico orgánico y campañas', value: '1.000', width: '100%', highlight: false },
+  { label: 'Exploran una solución', sub: 'Interés en servicios clave', value: '380', width: '84%', highlight: false },
+  { label: 'Inician conversación', sub: 'WhatsApp o correo directo', value: '90', width: '63%', highlight: false },
+  { label: 'Solicitan propuesta', sub: 'Diagnóstico completado', value: '35', width: '48%', highlight: false },
+  { label: 'Cierran proyecto', sub: 'Venta atribuida al canal', value: '12', width: '34%', highlight: true },
+];
+---
+
+<section class="section" aria-labelledby="funnel-heading">
+  <div class="wrap funnel-split">
+    <div class="funnel-copy">
+      <h2 id="funnel-heading" class="section-title" data-split="heading">
+        De mil visitas, sepa exactamente dónde se pierden las ventas.
+      </h2>
+      <p class="funnel-intro">
+        Instrumentamos cada etapa entre el primer clic y el cierre real para que su presupuesto comercial responda a datos conciliados, no a intuición.
+      </p>
+      <p class="funnel-note">
+        Cifras ilustrativas en escala logarítmica. En su tablero verá sus propios eventos segmentados por canal, campaña y línea de negocio.
+      </p>
+    </div>
+
+    <div class="funnel-panel" role="list" aria-label="Embudo ilustrativo de medición">
+      {rows.map((row) => (
+        <div class:list={['funnel-row', row.highlight && 'is-final']} role="listitem">
+          <div class="funnel-label">
+            <span>{row.label}</span>
+            <span class="funnel-sub">{row.sub}</span>
+          </div>
+          <div class="funnel-track" aria-hidden="true">
+            <div class="funnel-bar" style={`width: ${row.width};`}></div>
+          </div>
+          <div class="funnel-val tabular">{row.value}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .funnel-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .section-title {
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    line-height: 1.12;
+  }
+
+  .funnel-intro {
+    margin-top: 1.15rem;
+    color: var(--muted);
+    max-width: 44ch;
+  }
+
+  .funnel-note {
+    margin-top: 1.25rem;
+    font-size: 0.86rem;
+    color: var(--subtle);
+    max-width: 44ch;
+  }
+
+  .funnel-panel {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .funnel-row {
+    display: grid;
+    grid-template-columns: 190px 1fr 64px;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .funnel-label {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .funnel-sub {
+    color: var(--subtle);
+    font-size: 0.78rem;
+  }
+
+  .funnel-row.is-final .funnel-sub {
+    color: var(--signal-ink);
+  }
+
+  .funnel-track {
+    height: 24px;
+    background-color: var(--surface-inset);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .funnel-bar {
+    height: 100%;
+    background-color: var(--slate-tech);
+    border-radius: 4px;
+  }
+
+  .funnel-row.is-final .funnel-bar {
+    background-color: var(--signal);
+  }
+
+  .funnel-val {
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+
+  .funnel-row.is-final .funnel-val {
+    color: var(--signal-ink);
+  }
+
+  @media (max-width: 900px) {
+    .funnel-split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .funnel-row {
+      grid-template-columns: 1fr 56px;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .funnel-label {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,361 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingCta from '../components/sections/ClosingCta.astro';
+
+const stages = [
+  {
+    name: 'Diagnóstico y priorización',
+    window: 'Sesión de 15 min',
+    body: 'Revisamos cómo fluye hoy la información entre sus canales, sistemas y equipos para identificar el cuello de botella con mayor retorno inmediato.',
+  },
+  {
+    name: 'Propuesta de alcance fijo',
+    window: 'Entrega en 48 horas',
+    body: 'Recibe un documento de una página con objetivos concretos, entregables semanales, supuestos claros y precio cerrado antes de iniciar.',
+  },
+  {
+    name: 'Construcción por hitos semanales',
+    window: 'Semanas 1 a 5',
+    body: 'Implementamos de forma incremental sin detener su operación. Cada semana validamos avances funcionales sobre datos y flujos reales.',
+  },
+  {
+    name: 'Entrega, documentación y soporte',
+    window: 'Cierre y continuidad opcional',
+    body: 'Capacitamos a su equipo y transferimos repositorios y accesos. Si requiere evolución continua, ofrecemos acompañamiento mensual sin plazo forzoso.',
+  },
+];
+
+const models = [
+  {
+    name: 'Proyecto de alcance cerrado',
+    summary: 'Un objetivo concreto con fecha de entrega y precio fijo: almacén de datos, tablero ejecutivo, portal interno o automatización crítica.',
+    points: ['Precio acordado antes de iniciar', 'Hitos demostrables cada semana'],
+  },
+  {
+    name: 'Acompañamiento mensual',
+    summary: 'Evolución continua tras la entrega inicial: nuevos reportes, mejoras de software, monitoreo de flujos y ajuste de indicadores.',
+    points: ['Revisión mensual de resultados', 'Sin contratos de permanencia mínima'],
+  },
+  {
+    name: 'Dirección técnica por horas',
+    summary: 'Criterio senior de arquitectura de datos y software para acompañar decisiones internas, proveedores o contratación técnica.',
+    points: ['Bolsa flexible de horas al mes', 'Alineación directa con gerencia y TI'],
+  },
+];
+
+const faqs = [
+  {
+    q: '¿Necesitamos cambiar todo nuestro ERP o sitio web actual para trabajar juntos?',
+    a: 'No. Nuestra prioridad es construir sobre las plataformas que ya operan bien en su empresa, integrando únicamente las piezas que generan fricción o pérdida de visibilidad.',
+  },
+  {
+    q: '¿Quién es dueño del código, las bases de datos y los tableros?',
+    a: 'Su empresa es propietaria del 100% del código fuente, los modelos de datos, las automatizaciones y la documentación desde el primer día.',
+  },
+  {
+    q: '¿Trabajan con empresas fuera de Costa Rica?',
+    a: 'Sí. Operamos desde San José en horario compatible con Estados Unidos y Latinoamérica, atendiendo equipos remotos e híbridos.',
+  },
+  {
+    q: '¿Cómo manejan la confidencialidad de datos financieros o de clientes?',
+    a: 'Firmamos acuerdo de confidencialidad (NDA) antes de acceder a cualquier fuente, trabajamos con accesos de mínimo privilegio y los datos permanecen en el entorno controlado de su organización.',
+  },
+];
+---
+
+<BaseLayout
+  title="Metodología"
+  description="Cómo trabaja Signum & Co.: etapas de entrega, modalidades de contratación, propiedad intelectual y preguntas frecuentes."
+  canonicalPath="/metodologia/"
+>
+  <section class="page-head">
+    <div class="wrap page-head__inner">
+      <h1 class="page-head__title" data-split="hero">
+        Rigor de ingeniería con entregas verificables cada semana.
+      </h1>
+      <p class="page-head__lead">
+        Evitamos proyectos interminables y propuestas ambiguas. Definimos un objetivo medible, acordamos inversión fija y construimos con total transparencia técnica.
+      </p>
+    </div>
+  </section>
+
+  <!-- Secuencia de 4 etapas -->
+  <section class="section-tight" aria-labelledby="stages-heading">
+    <div class="wrap">
+      <h2 id="stages-heading" class="visually-hidden">Etapas de ejecución</h2>
+      <ol class="stages-grid">
+        {stages.map((stage, i) => (
+          <li class="stage-item">
+            <span class="stage-item__num tabular">{i + 1}</span>
+            <h3 class="stage-item__title">{stage.name}</h3>
+            <p class="stage-item__body">{stage.body}</p>
+            <span class="stage-item__window">{stage.window}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Modalidades -->
+  <section class="section section-band" aria-labelledby="models-heading">
+    <div class="wrap split-section">
+      <div class="split-section__head">
+        <h2 id="models-heading" class="sec-h2" data-split="heading">
+          Modalidades de trabajo flexibles según la etapa de su empresa.
+        </h2>
+        <p class="split-section__intro">
+          Cotizamos en dólares o colones. No vendemos paquetes genéricos: cada propuesta se ajusta al alcance real de su operación.
+        </p>
+      </div>
+
+      <div class="model-rows">
+        {models.map((m) => (
+          <article class="model-row">
+            <h3>{m.name}</h3>
+            <p>{m.summary}</p>
+            <ul>
+              {m.points.map((pt) => (
+                <li>{pt}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ nativo accesible -->
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="wrap faq-layout">
+      <div>
+        <h2 id="faq-heading" class="sec-h2" data-split="heading">
+          Preguntas frecuentes.
+        </h2>
+        <p class="faq-intro">
+          Criterios de propiedad, seguridad y forma de operación antes de iniciar un proyecto.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <details class="faq-item">
+            <summary class="faq-item__q">
+              <span>{item.q}</span>
+              <span class="faq-item__plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta />
+</BaseLayout>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .page-head {
+    padding-block: clamp(3.5rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .page-head__inner {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 780px;
+  }
+
+  .page-head__title {
+    font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+    line-height: 1.06;
+  }
+
+  .page-head__lead {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 56ch;
+  }
+
+  .sec-h2 {
+    font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+    line-height: 1.12;
+  }
+
+  .stages-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .stage-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .stage-item__num {
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--signal-ink);
+    line-height: 1;
+  }
+
+  .stage-item__title {
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+
+  .stage-item__body {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .stage-item__window {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.84rem;
+    color: var(--subtle);
+  }
+
+  .split-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .split-section__head {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .split-section__intro {
+    color: var(--muted);
+    max-width: 42ch;
+  }
+
+  .model-rows {
+    border-top: 1px solid var(--line);
+  }
+
+  .model-row {
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .model-row h3 {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .model-row p {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  .model-row ul {
+    margin: 0.25rem 0 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.35rem;
+    color: var(--ink);
+    font-size: 0.92rem;
+  }
+
+  .model-row li::marker {
+    color: var(--signal);
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .faq-intro {
+    margin-top: 1rem;
+    color: var(--muted);
+    max-width: 38ch;
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-item__q {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.35rem;
+    font-family: var(--f-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .faq-item__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__plus {
+    flex-shrink: 0;
+    color: var(--signal-ink);
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform 200ms var(--ease-std);
+  }
+
+  .faq-item[open] .faq-item__plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-item__a {
+    padding-bottom: 1.35rem;
+    color: var(--muted);
+    font-size: 0.96rem;
+    max-width: 60ch;
+  }
+
+  @media (max-width: 960px) {
+    .stages-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .split-section,
+    .faq-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stages-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

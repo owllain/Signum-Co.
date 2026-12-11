@@ -1,0 +1,145 @@
+---
+import BrandMark from '../ui/BrandMark.astro';
+import { FOOTER_LINKS, SITE } from '../../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="/" aria-label="Signum & Co. — Inicio">
+        <BrandMark />
+      </a>
+      <p class="site-footer__desc">
+        Ingeniería de datos, software a medida, automatización e inteligencia artificial aplicada desde San José, Costa Rica.
+      </p>
+      <p class="site-footer__contact">
+        <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>
+        <span class="site-footer__sep" aria-hidden="true">/</span>
+        <span>{SITE.contact.phoneDisplay}</span>
+      </p>
+    </div>
+
+    <div class="site-footer__cols">
+      <div>
+        <h2 class="site-footer__heading">Firma</h2>
+        <ul class="site-footer__list">
+          {FOOTER_LINKS.firma.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="site-footer__heading">Contacto y legal</h2>
+        <ul class="site-footer__list">
+          {FOOTER_LINKS.contacto.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap site-footer__bottom">
+    <span>© {year} {SITE.name} — {SITE.location.city}, {SITE.location.country}.</span>
+    <span>Código y datos 100% propiedad del cliente.</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--ground);
+    border-top: 1px solid var(--line);
+    padding-top: 4rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-footer__brand {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .site-footer__desc {
+    max-width: 40ch;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .site-footer__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .site-footer__contact a:hover {
+    color: var(--signal-ink);
+  }
+
+  .site-footer__sep {
+    color: var(--subtle);
+  }
+
+  .site-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .site-footer__heading {
+    font-family: var(--f-body);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0;
+    margin-bottom: 0.9rem;
+  }
+
+  .site-footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .site-footer__list a {
+    font-size: 0.92rem;
+    color: var(--muted);
+    transition: color 160ms var(--ease-std);
+  }
+
+  .site-footer__list a:hover {
+    color: var(--ink);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--subtle);
+  }
+
+  @media (max-width: 760px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+  }
+</style>

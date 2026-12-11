@@ -1,0 +1,26 @@
+{
+  "order": 2,
+  "slug": "software-medida",
+  "name": "Software empresarial a la medida",
+  "shortTitle": "Software a medida",
+  "summary": "Diseñamos y construimos aplicaciones internas, portales operativos y APIs robustas que se adaptan exactamente a la forma en que opera su negocio.",
+  "problem": "Procesos críticos atrapados en herramientas genéricas que no encajan o sistemas heredados difíciles de mantener.",
+  "capabilities": [
+    "Portales operativos, expedientes digitales y herramientas internas en React y .NET",
+    "APIs seguras con control de roles, bitácoras de auditoría y pruebas automatizadas",
+    "Modernización gradual de sistemas heredados sin detener la operación diaria",
+    "Arquitectura documentada, código limpio y despliegue continuo en la nube"
+  ],
+  "pipeline": [
+    { "step": "Arquitectura", "detail": "Alcance funcional, modelo de datos y seguridad" },
+    { "step": "Base ejecutable", "detail": "Módulo inicial validado con usuarios reales" },
+    { "step": "Iteración semanal", "detail": "Entregas demostrables sin cajas negras" },
+    { "step": "Producción", "detail": "Repositorio, pruebas y manual de operación" }
+  ],
+  "outcomes": [
+    { "label": "Entregas", "value": "Avances semanales" },
+    { "label": "Seguridad", "value": "Roles y trazabilidad" },
+    { "label": "Código fuente", "value": "100% suyo" }
+  ],
+  "stack": ".NET, C#, TypeScript, React, Astro, SQL Server, PostgreSQL, Azure, AWS"
+}

@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceExplorer from '../components/interactive/ServiceExplorer';
+import ClosingCta from '../components/sections/ClosingCta.astro';
+
+const servicios = (await getCollection('servicios'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => entry.data);
+---
+
+<BaseLayout
+  title="Servicios"
+  description="Ingeniería de datos, software empresarial a la medida, automatización de procesos e inteligencia artificial aplicada por Signum & Co."
+  canonicalPath="/servicios/"
+>
+  <section class="page-head">
+    <div class="wrap page-head__inner">
+      <h1 class="page-head__title" data-split="hero">
+        Arquitectura y ejecución técnica para cada etapa de su operación.
+      </h1>
+      <p class="page-head__lead">
+        Seleccione una línea de servicio para revisar el problema que resuelve, el alcance técnico incluido, la secuencia de entrega y el stack de trabajo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-label="Explorador de servicios">
+    <div class="wrap">
+      <ServiceExplorer client:visible services={servicios} />
+    </div>
+  </section>
+
+  <section class="section section-band" aria-labelledby="standards-heading">
+    <div class="wrap standards-grid">
+      <div>
+        <h2 id="standards-heading" class="standards-title" data-split="heading">
+          Estándares transversales en todos los proyectos.
+        </h2>
+        <p class="standards-intro">
+          Sin importar el tamaño del alcance, toda implementación de la firma cumple criterios estrictos de propiedad, seguridad y mantenibilidad.
+        </p>
+      </div>
+
+      <dl class="standards-list">
+        <div>
+          <dt>Propiedad intelectual completa</dt>
+          <dd>Repositorios, modelos de datos, tableros y documentación se entregan en las cuentas de su empresa desde el primer día.</dd>
+        </div>
+        <div>
+          <dt>Cero dependencia artificial</dt>
+          <dd>Documentamos arquitectura, credenciales y procesos de mantenimiento para que su equipo pueda operar con total autonomía.</dd>
+        </div>
+        <div>
+          <dt>Seguridad y control de accesos</dt>
+          <dd>Principio de mínimo privilegio, trazabilidad por evento y cumplimiento con estándares de confidencialidad (NDA).</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <ClosingCta />
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: clamp(3.5rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .page-head__inner {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 780px;
+  }
+
+  .page-head__title {
+    font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+    line-height: 1.06;
+  }
+
+  .page-head__lead {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 56ch;
+  }
+
+  .standards-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .standards-title {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    line-height: 1.14;
+  }
+
+  .standards-intro {
+    margin-top: 1rem;
+    color: var(--muted);
+    max-width: 42ch;
+  }
+
+  .standards-list {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .standards-list > div {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .standards-list dt {
+    font-family: var(--f-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .standards-list dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  @media (max-width: 860px) {
+    .standards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

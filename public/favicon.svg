@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Signum &amp; Co.">
+  <rect width="64" height="64" rx="12" fill="#07090f" />
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="10.75" stroke="#eef1f7" stroke-opacity="0.12" stroke-width="1.5" />
+  <!-- Geometric S-Signal vector: two precision strokes converging toward a golden signal node -->
+  <path d="M44 19H25.5C20.8 19 17 22.8 17 27.5C17 31.8 20.2 35.4 24.5 35.9L39.5 37.6C43.8 38.1 47 41.7 47 46C47 50.7 43.2 54.5 38.5 54.5H19" stroke="#eef1f7" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" transform="translate(0 -4.5)" />
+  <circle cx="46.5" cy="14.5" r="4.2" fill="#c9a227" />
+</svg>

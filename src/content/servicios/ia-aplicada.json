@@ -1,0 +1,26 @@
+{
+  "order": 4,
+  "slug": "ia-aplicada",
+  "name": "Inteligencia artificial aplicada a la operación",
+  "shortTitle": "IA aplicada",
+  "summary": "Implementamos modelos de lenguaje sobre sus propios documentos y datos con controles claros, evitando prototipos vistosos que nunca llegan a producción.",
+  "problem": "Equipos saturados respondiendo consultas repetitivas, clasificando tickets o resumiendo información dispersa en cientos de archivos.",
+  "capabilities": [
+    "Asistentes internos de consulta sobre manuales, políticas y contratos propios",
+    "Clasificación y enrutamiento automático de correos, tickets y solicitudes",
+    "Generación asistida de resúmenes ejecutivos a partir de métricas conciliadas",
+    "Evaluación de precisión, privacidad de datos y control estricto de costos"
+  ],
+  "pipeline": [
+    { "step": "Caso acotado", "detail": "Selección de tarea con retorno verificable" },
+    { "step": "Datos privados", "detail": "Indexación controlada sin exponer información" },
+    { "step": "Evaluación", "detail": "Pruebas contra casos reales antes de abrir acceso" },
+    { "step": "Integración", "detail": "Conexión al flujo diario y capacitación al equipo" }
+  ],
+  "outcomes": [
+    { "label": "Privacidad", "value": "Datos aislados" },
+    { "label": "Despliegue", "value": "Piloto en semanas" },
+    { "label": "Criterio", "value": "Medido por precisión" }
+  ],
+  "stack": "LLMs empresariales, RAG controlado, Python, TypeScript, Azure OpenAI, Gemini API"
+}

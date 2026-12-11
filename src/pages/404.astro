@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FuzzyText from '../components/interactive/FuzzyText';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La ruta solicitada no existe en Signum & Co."
+  canonicalPath="/404/"
+  noindex
+>
+  <section class="section not-found-sec">
+    <div class="wrap not-found">
+      <div class="not-found__fuzzy">
+        <FuzzyText
+          client:load
+          color="#c9a227"
+          colorSplit={0}
+          trigger="hover"
+          direction="horizontal"
+          baseIntensity={0.2}
+          hoverIntensity={0.5}
+          fuzzRange={30}
+          sliceSize={1}
+          fps={60}
+          transitionDuration={0}
+          intro={true}
+          introDuration={1400}
+          letterSpacing={0}
+          enableHover={true}
+          clickEffect={false}
+          glitchMode={false}
+          glitchInterval={2000}
+          glitchDuration={200}
+        >
+          404
+        </FuzzyText>
+      </div>
+
+      <h1 class="not-found__title">No encontramos esta señal.</h1>
+      <p class="not-found__lead">
+        Es posible que el enlace haya cambiado o que la ruta no exista. Puede volver al inicio o explorar nuestras líneas de servicio.
+      </p>
+      <div class="not-found__actions">
+        <a href="/" class="btn btn-primary">Volver al inicio</a>
+        <a href="/servicios/" class="btn btn-secondary">Explorar servicios</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-sec {
+    min-height: calc(100svh - var(--nav-h) - 180px);
+    display: flex;
+    align-items: center;
+  }
+
+  .not-found {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    max-width: 60ch;
+  }
+
+  .not-found__fuzzy {
+    margin-left: -42px;
+    line-height: 1;
+  }
+
+  .not-found__title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.08;
+  }
+
+  .not-found__lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 640px) {
+    .not-found__fuzzy {
+      margin-left: -24px;
+    }
+  }
+</style>

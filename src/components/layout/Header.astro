@@ -1,0 +1,271 @@
+---
+import BrandMark from '../ui/BrandMark.astro';
+import { NAV_LINKS } from '../../data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href);
+}
+---
+
+<header class="site-nav" data-site-nav>
+  <div class="wrap site-nav__inner">
+    <a href="/" class="site-nav__brand" aria-label="Signum & Co. — Inicio">
+      <BrandMark />
+    </a>
+
+    <nav class="site-nav__links" aria-label="Navegación principal">
+      {NAV_LINKS.map((item) => (
+        <a
+          href={item.href}
+          class:list={['site-nav__link', isActive(item.href) && 'is-active']}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="site-nav__actions">
+      <a href="/contacto/" class="btn btn-primary site-nav__cta">
+        Agendar diagnóstico
+      </a>
+      <button
+        type="button"
+        class="site-nav__toggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        data-nav-toggle
+      >
+        <span class="site-nav__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden data-mobile-drawer>
+    <div class="wrap mobile-drawer__inner">
+      <nav aria-label="Navegación móvil" class="mobile-drawer__nav">
+        <a href="/" class:list={['mobile-drawer__link', currentPath === '/' && 'is-active']}>
+          Inicio
+        </a>
+        {NAV_LINKS.map((item) => (
+          <a
+            href={item.href}
+            class:list={['mobile-drawer__link', isActive(item.href) && 'is-active']}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <a href="/contacto/" class="btn btn-primary mobile-drawer__cta">
+        Agendar diagnóstico de 15 min
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  function initHeader() {
+    const header = document.querySelector<HTMLElement>('[data-site-nav]');
+    const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    const drawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
+
+    if (!header) return;
+
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 20);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const closeDrawer = () => {
+      if (!toggle || !drawer) return;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+      drawer.hidden = true;
+    };
+
+    if (toggle && drawer) {
+      toggle.onclick = () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
+        drawer.hidden = isOpen;
+      };
+
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+    }
+
+    window.addEventListener('pagehide', () => {
+      window.removeEventListener('scroll', onScroll);
+      closeDrawer();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeader, { once: true });
+  } else {
+    initHeader();
+  }
+</script>
+
+<style>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 240ms var(--ease-std),
+      border-color 240ms var(--ease-std);
+  }
+
+  .site-nav.is-scrolled {
+    background-color: rgba(7, 9, 15, 0.95);
+    border-bottom-color: var(--line);
+  }
+
+  .site-nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: var(--nav-h);
+  }
+
+  .site-nav__brand {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-nav__links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .site-nav__link {
+    position: relative;
+    padding-block: 0.4rem;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 180ms var(--ease-std);
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link.is-active {
+    color: var(--ink);
+  }
+
+  .site-nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--signal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms var(--ease-out-expo);
+  }
+
+  .site-nav__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .site-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .site-nav__cta {
+    min-height: 40px;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.9rem;
+  }
+
+  .site-nav__toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .site-nav__bars {
+    display: grid;
+    gap: 5px;
+    width: 18px;
+  }
+
+  .site-nav__bars span {
+    display: block;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .mobile-drawer {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-drawer__inner {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 1.25rem 1.75rem;
+  }
+
+  .mobile-drawer__nav {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .mobile-drawer__link {
+    padding: 0.7rem 0.25rem;
+    font-family: var(--f-display);
+    font-size: 1.2rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-drawer__link.is-active {
+    color: var(--signal-ink);
+  }
+
+  .mobile-drawer__cta {
+    width: 100%;
+  }
+
+  @media (max-width: 820px) {
+    .site-nav__links,
+    .site-nav__cta {
+      display: none;
+    }
+
+    .site-nav__toggle {
+      display: inline-flex;
+    }
+  }
+</style>

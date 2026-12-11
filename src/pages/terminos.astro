@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Términos y propiedad intelectual"
+  description="Términos generales de servicio y propiedad intelectual de Signum & Co."
+  canonicalPath="/terminos/"
+>
+  <section class="section">
+    <div class="wrap legal-doc">
+      <h1 class="legal-title">Términos y propiedad intelectual</h1>
+      <p class="legal-lead">
+        Estos criterios resumen los principios contractuales generales de {SITE.name}. Cada proyecto se formaliza mediante una propuesta específica de alcance cerrado y acuerdo de servicios.
+      </p>
+
+      <h2>1. Propiedad intelectual del cliente</h2>
+      <p>
+        Salvo pacto distinto por escrito, todo código fuente a medida, modelo de datos, automatización, tablero y documentación desarrollados y liquidados dentro de un proyecto pasan a ser 100% propiedad de la organización cliente.
+      </p>
+
+      <h2>2. Alcance y entregas</h2>
+      <p>
+        Todo trabajo inicia con un alcance definido, un cronograma semanal y un precio acordado previamente. Cualquier solicitud fuera del alcance original se cotiza y aprueba por separado antes de ejecutarse.
+      </p>
+
+      <h2>3. Consultas</h2>
+      <p>
+        Para aclaraciones sobre términos contractuales o acuerdos de confidencialidad, contáctenos en <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc {
+    max-width: 68ch;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .legal-title {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.08;
+  }
+
+  .legal-lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .legal-doc h2 {
+    margin-top: 1.25rem;
+    font-size: 1.35rem;
+  }
+
+  .legal-doc p {
+    color: var(--muted);
+  }
+
+  .legal-doc a {
+    color: var(--signal-ink);
+    text-decoration: underline;
+  }
+</style>

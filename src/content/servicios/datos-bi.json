@@ -1,0 +1,26 @@
+{
+  "order": 1,
+  "slug": "datos-bi",
+  "name": "Ingeniería de datos e inteligencia comercial",
+  "shortTitle": "Datos y BI",
+  "summary": "Centralizamos sus fuentes dispersas en un modelo único y confiable para que finanzas, ventas y gerencia trabajen sobre los mismos números.",
+  "problem": "Hojas de cálculo manuales que se contradicen cada lunes y campañas cuya contribución real a ventas nadie puede comprobar.",
+  "capabilities": [
+    "Almacenes de datos y modelado dimensional en SQL, Snowflake o Dataverse",
+    "Tableros ejecutivos en Power BI, Tableau o Looker Studio con actualización automática",
+    "Medición de punta a punta con GA4, Tag Manager y atribución multicanal",
+    "Reglas de calidad, conciliación financiera y gobierno de datos maestros"
+  ],
+  "pipeline": [
+    { "step": "Auditoría de fuentes", "detail": "Inventario de ERP, CRM, web y hojas críticas" },
+    { "step": "Modelo central", "detail": "Limpieza, relaciones y KPIs consensuados" },
+    { "step": "Tablero vivo", "detail": "Refresco programado y alertas de desvío" },
+    { "step": "Transferencia", "detail": "Documentación y gobierno en manos de su equipo" }
+  ],
+  "outcomes": [
+    { "label": "Fuente de verdad", "value": "Única y auditable" },
+    { "label": "Actualización", "value": "Automática diaria" },
+    { "label": "Propiedad", "value": "100% del cliente" }
+  ],
+  "stack": "SQL, Python, Snowflake, BigQuery, Dataverse, Power BI, Looker Studio, GA4"
+}

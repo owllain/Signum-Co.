@@ -1,0 +1,426 @@
+---
+// OrbitalType.astro — 3D kinetic globe wrapped in orbiting rings of brand keywords, upright and spinnable by hand
+interface Props {
+  rings?: {
+    text: string;
+    tiltX: number;
+    tiltZ: number;
+    radiusScale: number;
+    color: string;
+    speed: number;
+  }[];
+}
+
+const defaultRings = [
+  {
+    text: 'Data   IA   BI   Analítica   ',
+    tiltX: 0.12,
+    tiltZ: -0.14,
+    radiusScale: 1.0,
+    color: '#e0be52',
+    speed: 0.0022,
+  },
+  {
+    text: 'Software   APIs   Nube   Código   ',
+    tiltX: -0.44,
+    tiltZ: 0.22,
+    radiusScale: 0.96,
+    color: '#eef1f7',
+    speed: -0.0018,
+  },
+  {
+    text: 'Procesos   RPA   Flujos   Web   ',
+    tiltX: 0.48,
+    tiltZ: 0.18,
+    radiusScale: 0.94,
+    color: '#b8c6de',
+    speed: 0.0016,
+  },
+  {
+    text: 'Sistemas   CRM   ERP   KPIs   ',
+    tiltX: -0.16,
+    tiltZ: -0.34,
+    radiusScale: 0.91,
+    color: '#c9a227',
+    speed: -0.0020,
+  },
+];
+
+const { rings = defaultRings } = Astro.props;
+---
+
+<div class="orbital-wrap" data-orbital-root data-rings={JSON.stringify(rings)}>
+  <canvas
+    class="orbital-canvas"
+    data-orbital-canvas
+    role="img"
+    aria-label="Esfera 3D interactiva con palabras clave de Signum & Co.: Data, IA, BI, Analítica, Software, APIs, Procesos, RPA y Sistemas"
+  ></canvas>
+</div>
+
+<script>
+  interface RingConfig {
+    text: string;
+    tiltX: number;
+    tiltZ: number;
+    radiusScale: number;
+    color: string;
+    speed: number;
+  }
+
+  interface GlyphDraw {
+    char: string;
+    x: number;
+    y: number;
+    z: number;
+    scale: number;
+    angle: number;
+    stretch: number;
+    color: string;
+    alpha: number;
+  }
+
+  function rotateVec(
+    x: number,
+    y: number,
+    z: number,
+    rx: number,
+    ry: number,
+    rz: number
+  ): [number, number, number] {
+    // Rotate Z
+    const cz = Math.cos(rz);
+    const sz = Math.sin(rz);
+    const x1 = x * cz - y * sz;
+    const y1 = x * sz + y * cz;
+    const z1 = z;
+
+    // Rotate X
+    const cx = Math.cos(rx);
+    const sx = Math.sin(rx);
+    const x2 = x1;
+    const y2 = y1 * cx - z1 * sx;
+    const z2 = y1 * sx + z1 * cx;
+
+    // Rotate Y
+    const cy = Math.cos(ry);
+    const sy = Math.sin(ry);
+    const x3 = x2 * cy + z2 * sy;
+    const y3 = y2;
+    const z3 = -x2 * sy + z2 * cy;
+
+    return [x3, y3, z3];
+  }
+
+  function initOrbitalType() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-orbital-root]');
+    roots.forEach((root) => {
+      const canvas = root.querySelector<HTMLCanvasElement>('[data-orbital-canvas]');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const rings: RingConfig[] = JSON.parse(root.dataset.rings || '[]');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let size = 460;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let rotX = 0.14;
+      let rotY = 0;
+      let velX = 0;
+      let velY = reduced ? 0 : 0.0018;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let inView = true;
+      let rafId = 0;
+      const ringAngles = rings.map((_, i) => -0.5 + i * 0.45);
+
+      function resize() {
+        const rect = root.getBoundingClientRect();
+        size = Math.max(280, Math.min(520, rect.width));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas!.width = Math.round(size * dpr);
+        canvas!.height = Math.round(size * dpr);
+        canvas!.style.width = `${size}px`;
+        canvas!.style.height = `${size}px`;
+        ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+
+      function drawSphereCore(cx: number, cy: number, radius: number) {
+        const coreR = radius * 0.64;
+
+        const grad = ctx!.createRadialGradient(
+          cx - coreR * 0.32,
+          cy - coreR * 0.32,
+          coreR * 0.08,
+          cx,
+          cy,
+          coreR
+        );
+        grad.addColorStop(0, 'rgba(26, 36, 58, 0.72)');
+        grad.addColorStop(0.55, 'rgba(11, 16, 28, 0.88)');
+        grad.addColorStop(1, 'rgba(7, 9, 15, 0.96)');
+
+        ctx!.beginPath();
+        ctx!.arc(cx, cy, coreR, 0, Math.PI * 2);
+        ctx!.fillStyle = grad;
+        ctx!.fill();
+
+        ctx!.save();
+        ctx!.beginPath();
+        ctx!.arc(cx, cy, coreR, 0, Math.PI * 2);
+        ctx!.clip();
+
+        ctx!.strokeStyle = 'rgba(238, 241, 247, 0.06)';
+        ctx!.lineWidth = 1;
+
+        for (let m = 0; m < 6; m++) {
+          const theta = (m / 6) * Math.PI + rotY;
+          ctx!.beginPath();
+          for (let s = 0; s <= 32; s++) {
+            const phi = (s / 32) * Math.PI * 2;
+            const px = coreR * Math.sin(phi) * Math.cos(theta);
+            const py = coreR * Math.cos(phi);
+            const pz = coreR * Math.sin(phi) * Math.sin(theta);
+            const [rx, ry] = rotateVec(px, py, pz, rotX, 0, 0);
+            if (s === 0) ctx!.moveTo(cx + rx, cy + ry);
+            else ctx!.lineTo(cx + rx, cy + ry);
+          }
+          ctx!.stroke();
+        }
+
+        ctx!.beginPath();
+        for (let s = 0; s <= 40; s++) {
+          const a = (s / 40) * Math.PI * 2;
+          const [rx, ry] = rotateVec(
+            coreR * Math.cos(a),
+            0,
+            coreR * Math.sin(a),
+            rotX,
+            rotY,
+            0
+          );
+          if (s === 0) ctx!.moveTo(cx + rx, cy + ry);
+          else ctx!.lineTo(cx + rx, cy + ry);
+        }
+        ctx!.strokeStyle = 'rgba(201, 162, 39, 0.22)';
+        ctx!.stroke();
+        ctx!.restore();
+
+        ctx!.beginPath();
+        ctx!.arc(cx, cy, coreR, 0, Math.PI * 2);
+        ctx!.strokeStyle = 'rgba(201, 162, 39, 0.24)';
+        ctx!.lineWidth = 1;
+        ctx!.stroke();
+      }
+
+      function drawGlyph(g: GlyphDraw, fontSize: number) {
+        if (g.char === ' ') return;
+        ctx!.save();
+        ctx!.translate(g.x, g.y);
+        ctx!.rotate(g.angle);
+        ctx!.scale(g.stretch * g.scale, g.scale);
+        ctx!.globalAlpha = g.alpha;
+        ctx!.fillStyle = g.color;
+        ctx!.font = `700 ${fontSize}px "Cabinet Grotesk", system-ui, sans-serif`;
+        ctx!.textAlign = 'center';
+        ctx!.textBaseline = 'middle';
+        ctx!.fillText(g.char, 0, 0);
+        ctx!.restore();
+      }
+
+      function draw() {
+        ctx!.clearRect(0, 0, size, size);
+        const cx = size / 2;
+        const cy = size / 2;
+        const baseR = size * 0.37;
+        const fov = size * 1.7;
+        const fontSize = Math.max(13, Math.round(size * 0.04));
+
+        const backGlyphs: GlyphDraw[] = [];
+        const frontGlyphs: GlyphDraw[] = [];
+
+        rings.forEach((ring, rIdx) => {
+          const chars = Array.from(ring.text);
+          const count = chars.length;
+          const R = baseR * ring.radiusScale;
+          const spin = ringAngles[rIdx];
+
+          for (let i = 0; i < count; i++) {
+            const theta = (i / count) * Math.PI * 2 + spin;
+
+            // Parametrized so increasing i runs left-to-right across the front (+Z)
+            const lx = R * Math.sin(theta);
+            const ly = 0;
+            const lz = R * Math.cos(theta);
+
+            // Tangent direction along increasing i (points +X on front half)
+            const tx = Math.cos(theta);
+            const ty = 0;
+            const tz = -Math.sin(theta);
+
+            const [ix, iy, iz] = rotateVec(lx, ly, lz, ring.tiltX, 0, ring.tiltZ);
+            const [wx, wy, wz] = rotateVec(ix, iy, iz, rotX, rotY, 0);
+
+            const [itx, ity, itz] = rotateVec(tx, ty, tz, ring.tiltX, 0, ring.tiltZ);
+            const [wtx, wty] = rotateVec(itx, ity, itz, rotX, rotY, 0);
+
+            const perspective = fov / (fov - wz);
+            const sx = cx + wx * perspective;
+            const sy = cy + wy * perspective;
+
+            // Keep front-facing characters upright and naturally aligned along the ring
+            let angle = Math.atan2(wty, wtx);
+            if (wz < 0) {
+              // Back half faces away so keep consistent cylinder wrap
+              angle = Math.atan2(-wty, -wtx);
+            }
+
+            const depthNorm = (wz + R) / (2 * R);
+            const alpha = wz >= 0 ? 0.52 + depthNorm * 0.48 : 0.08 + depthNorm * 0.18;
+            const stretch = Math.max(0.32, Math.min(1, Math.hypot(wtx, wty)));
+
+            const glyph: GlyphDraw = {
+              char: chars[i],
+              x: sx,
+              y: sy,
+              z: wz,
+              scale: perspective,
+              angle,
+              stretch,
+              color: ring.color,
+              alpha,
+            };
+
+            if (wz < 0) backGlyphs.push(glyph);
+            else frontGlyphs.push(glyph);
+          }
+        });
+
+        backGlyphs.sort((a, b) => a.z - b.z);
+        frontGlyphs.sort((a, b) => a.z - b.z);
+
+        for (const g of backGlyphs) drawGlyph(g, fontSize);
+        drawSphereCore(cx, cy, baseR);
+        for (const g of frontGlyphs) drawGlyph(g, fontSize);
+      }
+
+      function tick() {
+        if (!inView) {
+          rafId = 0;
+          return;
+        }
+
+        if (!isDragging) {
+          rotY += velY;
+          rotX += velX;
+          velX *= 0.94;
+          const targetVelY = reduced ? 0 : 0.0018;
+          velY += (targetVelY - velY) * 0.035;
+          rotX = Math.max(-0.95, Math.min(0.95, rotX));
+        }
+
+        if (!reduced) {
+          for (let i = 0; i < rings.length; i++) {
+            ringAngles[i] += rings[i].speed;
+          }
+        }
+
+        draw();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startLoop() {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
+      const onPointerDown = (e: PointerEvent) => {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velX = 0;
+        velY = 0;
+        canvas!.setPointerCapture(e.pointerId);
+        canvas!.classList.add('is-dragging');
+        startLoop();
+      };
+
+      const onPointerMove = (e: PointerEvent) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+
+        velY = dx * 0.007;
+        velX = dy * 0.007;
+        rotY += velY;
+        rotX = Math.max(-0.95, Math.min(0.95, rotX + velX));
+        draw();
+      };
+
+      const onPointerUp = (e: PointerEvent) => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (canvas!.hasPointerCapture(e.pointerId)) {
+          canvas!.releasePointerCapture(e.pointerId);
+        }
+        canvas!.classList.remove('is-dragging');
+      };
+
+      canvas.addEventListener('pointerdown', onPointerDown);
+      canvas.addEventListener('pointermove', onPointerMove);
+      canvas.addEventListener('pointerup', onPointerUp);
+      canvas.addEventListener('pointercancel', onPointerUp);
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = entries[0]?.isIntersecting ?? true;
+          if (inView) startLoop();
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(root);
+
+      const ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+
+      resize();
+      if (!reduced) startLoop();
+
+      window.addEventListener('pagehide', () => {
+        cancelAnimationFrame(rafId);
+        io.disconnect();
+        ro.disconnect();
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initOrbitalType, { once: true });
+  } else {
+    initOrbitalType();
+  }
+</script>
+
+<style>
+  .orbital-wrap {
+    position: relative;
+    width: 100%;
+    display: grid;
+    justify-items: center;
+    user-select: none;
+  }
+
+  .orbital-canvas {
+    display: block;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .orbital-canvas.is-dragging {
+    cursor: grabbing;
+  }
+</style>

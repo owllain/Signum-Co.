@@ -1,0 +1,709 @@
+---
+// SignalTopology.astro — Bucle animado sereno con prisma 3D isométrico central e iconos vectoriales por nodo
+---
+
+<section class="section section-band" aria-labelledby="topology-heading">
+  <div class="wrap">
+    <div class="topo-header">
+      <h2 id="topology-heading" class="topo-title" data-split="heading">
+        Conectamos datos, marketing, software e IA en una sola arquitectura viva.
+      </h2>
+
+      <div class="topo-controls" role="group" aria-label="Filtrar flujo">
+        <button type="button" class="topo-btn is-active" data-topo-mode="all">Todo el flujo</button>
+        <button type="button" class="topo-btn" data-topo-mode="marketing">Atribución comercial</button>
+        <button type="button" class="topo-btn" data-topo-mode="automation">ERP a CRM y RPA</button>
+        <button type="button" class="topo-btn" data-topo-mode="ai">IA sobre documentos</button>
+      </div>
+    </div>
+
+    <div class="topo-shell signal-edge" data-topology-root>
+      <canvas
+        class="topo-canvas"
+        data-topo-canvas
+        aria-label="Arquitectura conectada de Signum & Co.: fuentes de datos, prisma 3D central de procesamiento y sistemas destino"
+      ></canvas>
+    </div>
+  </div>
+</section>
+
+<script>
+  type IconType = 'db' | 'crm' | 'chart' | 'doc' | 'bi' | 'pc' | 'rpa' | 'ai';
+
+  interface TopoNode {
+    id: string;
+    label: string;
+    sub: string;
+    icon?: IconType;
+    col: 'source' | 'core' | 'target';
+    rx: number;
+    ry: number;
+    groups: string[];
+  }
+
+  interface TopoLink {
+    from: string;
+    to: string;
+    groups: string[];
+    phaseOffset: number; // staggered smooth loop offset 0..1
+  }
+
+  const NODES: TopoNode[] = [
+    { id: 'erp', label: 'ERP y Finanzas', sub: 'Base de datos y costos', icon: 'db', col: 'source', rx: 0.14, ry: 0.18, groups: ['all', 'automation'] },
+    { id: 'crm', label: 'CRM y Ventas', sub: 'Clientes y pipeline', icon: 'crm', col: 'source', rx: 0.14, ry: 0.40, groups: ['all', 'marketing', 'automation'] },
+    { id: 'mkt', label: 'Marketing y GA4', sub: 'Campañas y tráfico', icon: 'chart', col: 'source', rx: 0.14, ry: 0.62, groups: ['all', 'marketing'] },
+    { id: 'docs', label: 'M365 y Documentos', sub: 'Correos y contratos', icon: 'doc', col: 'source', rx: 0.14, ry: 0.84, groups: ['all', 'automation', 'ai'] },
+
+    { id: 'core', label: 'Signum Core', sub: 'Motor de señal', col: 'core', rx: 0.50, ry: 0.50, groups: ['all', 'marketing', 'automation', 'ai'] },
+
+    { id: 'bi', label: 'Datos y BI', sub: 'Tableros conciliados', icon: 'bi', col: 'target', rx: 0.86, ry: 0.18, groups: ['all', 'marketing'] },
+    { id: 'app', label: 'Software a Medida', sub: 'Portales y sistemas', icon: 'pc', col: 'target', rx: 0.86, ry: 0.40, groups: ['all', 'automation'] },
+    { id: 'rpa', label: 'Automatización RPA', sub: 'Flujos sin error', icon: 'rpa', col: 'target', rx: 0.86, ry: 0.62, groups: ['all', 'automation'] },
+    { id: 'ai', label: 'IA Aplicada', sub: 'Asistentes y resúmenes', icon: 'ai', col: 'target', rx: 0.86, ry: 0.84, groups: ['all', 'ai', 'marketing'] },
+  ];
+
+  const LINKS: TopoLink[] = [
+    { from: 'erp', to: 'core', groups: ['all', 'automation'], phaseOffset: 0.00 },
+    { from: 'crm', to: 'core', groups: ['all', 'marketing', 'automation'], phaseOffset: 0.25 },
+    { from: 'mkt', to: 'core', groups: ['all', 'marketing'], phaseOffset: 0.50 },
+    { from: 'docs', to: 'core', groups: ['all', 'automation', 'ai'], phaseOffset: 0.75 },
+
+    { from: 'core', to: 'bi', groups: ['all', 'marketing'], phaseOffset: 0.12 },
+    { from: 'core', to: 'app', groups: ['all', 'automation'], phaseOffset: 0.37 },
+    { from: 'core', to: 'rpa', groups: ['all', 'automation'], phaseOffset: 0.62 },
+    { from: 'core', to: 'ai', groups: ['all', 'ai', 'marketing'], phaseOffset: 0.87 },
+  ];
+
+  // Clean vector icons drawn directly on canvas at crisp DPR
+  function drawNodeIcon(
+    ctx: CanvasRenderingContext2D,
+    type: IconType,
+    cx: number,
+    cy: number,
+    stroke: string
+  ) {
+    ctx.save();
+    ctx.strokeStyle = stroke;
+    ctx.fillStyle = stroke;
+    ctx.lineWidth = 1.45;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    switch (type) {
+      case 'db': {
+        // Database cylinder
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - 5, 7, 2.8, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - 7, cy - 5);
+        ctx.lineTo(cx - 7, cy + 5);
+        ctx.ellipse(cx, cy + 5, 7, 2.8, 0, Math.PI, 0, true);
+        ctx.lineTo(cx + 7, cy - 5);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 7, 2.5, 0, 0, Math.PI);
+        ctx.stroke();
+        break;
+      }
+      case 'crm': {
+        // Connected user nodes
+        ctx.beginPath();
+        ctx.arc(cx, cy - 4, 3.2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy + 7.5, 6.5, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+        break;
+      }
+      case 'chart': {
+        // Rising signal trend line
+        ctx.beginPath();
+        ctx.moveTo(cx - 7, cy + 5);
+        ctx.lineTo(cx - 2, cy);
+        ctx.lineTo(cx + 1.5, cy + 2.5);
+        ctx.lineTo(cx + 7, cy - 5);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx + 7, cy - 5, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+      }
+      case 'doc': {
+        // Structured document
+        ctx.beginPath();
+        ctx.roundRect(cx - 5.5, cy - 7, 11, 14, 1.5);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - 2.8, cy - 2.5);
+        ctx.lineTo(cx + 2.8, cy - 2.5);
+        ctx.moveTo(cx - 2.8, cy + 1);
+        ctx.lineTo(cx + 2.8, cy + 1);
+        ctx.moveTo(cx - 2.8, cy + 4.2);
+        ctx.lineTo(cx + 1, cy + 4.2);
+        ctx.stroke();
+        break;
+      }
+      case 'bi': {
+        // Bar chart dashboard
+        ctx.beginPath();
+        ctx.moveTo(cx - 6, cy + 6);
+        ctx.lineTo(cx - 6, cy + 1);
+        ctx.moveTo(cx, cy + 6);
+        ctx.lineTo(cx, cy - 3);
+        ctx.moveTo(cx + 6, cy + 6);
+        ctx.lineTo(cx + 6, cy - 6);
+        ctx.stroke();
+        break;
+      }
+      case 'pc': {
+        // Desktop monitor / custom app
+        ctx.beginPath();
+        ctx.roundRect(cx - 7.5, cy - 6.5, 15, 10, 1.5);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - 3.5, cy + 6.5);
+        ctx.lineTo(cx + 3.5, cy + 6.5);
+        ctx.moveTo(cx, cy + 3.5);
+        ctx.lineTo(cx, cy + 6.5);
+        ctx.stroke();
+        break;
+      }
+      case 'rpa': {
+        // Circular automation cycle
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6.2, 0.4, Math.PI * 1.75);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx + 3.2, cy - 6.2);
+        ctx.lineTo(cx + 6.2, cy - 4.4);
+        ctx.lineTo(cx + 3.6, cy - 1.8);
+        ctx.stroke();
+        break;
+      }
+      case 'ai': {
+        // Geometric 4-point neural spark
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 7.5);
+        ctx.quadraticCurveTo(cx, cy, cx + 7.5, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy + 7.5);
+        ctx.quadraticCurveTo(cx, cy, cx - 7.5, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy - 7.5);
+        ctx.stroke();
+        break;
+      }
+    }
+
+    ctx.restore();
+  }
+
+  // Slowly rotating 3D wireframe + shaded isometric octahedron/cube core
+  function draw3DCore(
+    ctx: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    radius: number,
+    angle: number,
+    glow: number
+  ) {
+    ctx.save();
+
+    // Subtle concentric orbital ring
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, radius * 1.48, radius * 0.54, -0.18, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(201, 162, 39, ${(0.16 + glow * 0.14).toFixed(3)})`;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // 3D cube vertices rotated around Y and tilted on X
+    const s = radius * 0.68;
+    const rawVerts: [number, number, number][] = [
+      [-s, -s, -s], [s, -s, -s], [s, s, -s], [-s, s, -s],
+      [-s, -s, s],  [s, -s, s],  [s, s, s],  [-s, s, s],
+    ];
+
+    const cosY = Math.cos(angle);
+    const sinY = Math.sin(angle);
+    const tiltX = 0.58; // isometric-like tilt
+    const cosX = Math.cos(tiltX);
+    const sinX = Math.sin(tiltX);
+
+    const projected = rawVerts.map(([x, y, z]) => {
+      // Rotate Y
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      // Rotate X
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      return { x: cx + x1, y: cy + y2, z: z2 };
+    });
+
+    const faces: number[][] = [
+      [0, 1, 2, 3],
+      [4, 5, 6, 7],
+      [0, 1, 5, 4],
+      [2, 3, 7, 6],
+      [0, 3, 7, 4],
+      [1, 2, 6, 5],
+    ];
+
+    // Painter's algorithm: sort faces back-to-front
+    const sortedFaces = faces
+      .map((f) => {
+        const avgZ = f.reduce((acc, idx) => acc + projected[idx].z, 0) / 4;
+        return { f, avgZ };
+      })
+      .sort((a, b) => a.avgZ - b.avgZ);
+
+    for (const { f, avgZ } of sortedFaces) {
+      const isFront = avgZ > 0;
+      ctx.beginPath();
+      ctx.moveTo(projected[f[0]].x, projected[f[0]].y);
+      for (let i = 1; i < 4; i++) {
+        ctx.lineTo(projected[f[i]].x, projected[f[i]].y);
+      }
+      ctx.closePath();
+
+      ctx.fillStyle = isFront
+        ? `rgba(19, 25, 39, ${(0.82 + glow * 0.1).toFixed(2)})`
+        : 'rgba(9, 12, 20, 0.72)';
+      ctx.fill();
+
+      ctx.strokeStyle = isFront
+        ? `rgba(201, 162, 39, ${(0.62 + glow * 0.32).toFixed(2)})`
+        : 'rgba(201, 162, 39, 0.22)';
+      ctx.lineWidth = isFront ? 1.45 : 1;
+      ctx.stroke();
+    }
+
+    // Inner glowing signal core
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4.5 + glow * 1.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#e0be52';
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function initSignalTopology() {
+    const root = document.querySelector<HTMLElement>('[data-topology-root]');
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-topo-canvas]');
+    const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-topo-mode]'));
+
+    if (!root || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeMode = 'all';
+    let selectedNodeId: string | null = null;
+    let hoveredNodeId: string | null = null;
+    let inView = true;
+    let width = 1000;
+    let height = 460;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let rafId = 0;
+
+    const CYCLE_MS = 7500; // Calm, deliberate 7.5-second continuous loop
+    const nodeMap = new Map<string, TopoNode>(NODES.map((n) => [n.id, n]));
+
+    function getNodePos(node: TopoNode): { x: number; y: number } {
+      const compact = width < 680;
+      const x = compact
+        ? node.col === 'source'
+          ? width * 0.17
+          : node.col === 'target'
+            ? width * 0.83
+            : width * 0.5
+        : node.rx * width;
+      return { x, y: node.ry * height };
+    }
+
+    function isLinkActive(link: TopoLink): boolean {
+      const focusId = hoveredNodeId || selectedNodeId;
+      if (focusId) {
+        if (focusId === 'core') return link.groups.includes(activeMode);
+        return link.from === focusId || link.to === focusId;
+      }
+      return link.groups.includes(activeMode);
+    }
+
+    function isNodeActive(node: TopoNode): boolean {
+      const focusId = hoveredNodeId || selectedNodeId;
+      if (focusId) {
+        if (node.id === focusId || node.id === 'core') return true;
+        return LINKS.some(
+          (l) =>
+            (l.from === focusId && l.to === node.id) ||
+            (l.to === focusId && l.from === node.id)
+        );
+      }
+      return node.groups.includes(activeMode);
+    }
+
+    function bezierPoint(
+      x0: number,
+      y0: number,
+      cx1: number,
+      cy1: number,
+      cx2: number,
+      cy2: number,
+      x1: number,
+      y1: number,
+      t: number
+    ) {
+      const mt = 1 - t;
+      return {
+        x:
+          mt * mt * mt * x0 +
+          3 * mt * mt * t * cx1 +
+          3 * mt * t * t * cx2 +
+          t * t * t * x1,
+        y:
+          mt * mt * mt * y0 +
+          3 * mt * mt * t * cy1 +
+          3 * mt * t * t * cy2 +
+          t * t * t * y1,
+      };
+    }
+
+    function resize() {
+      const rect = canvas!.getBoundingClientRect();
+      width = Math.max(300, rect.width);
+      height = width < 680 ? 380 : 460;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas!.width = Math.round(width * dpr);
+      canvas!.height = Math.round(height * dpr);
+      canvas!.style.height = `${height}px`;
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw(performance.now());
+    }
+
+    function draw(now: number) {
+      ctx!.clearRect(0, 0, width, height);
+      const compact = width < 680;
+      const loopT = reduced ? 0.35 : (now % CYCLE_MS) / CYCLE_MS;
+      const rotAngle = reduced ? 0.65 : (now / 18000) * Math.PI * 2; // Very slow 18s rotation
+
+      // Subtle column labels
+      ctx!.font = '500 12px "Satoshi", system-ui, sans-serif';
+      ctx!.fillStyle = '#7e8ba3';
+      ctx!.textAlign = 'left';
+      ctx!.fillText('Fuentes actuales', compact ? 16 : width * 0.055, 28);
+      ctx!.textAlign = 'center';
+      ctx!.fillText('Integración y señal', width * 0.5, 28);
+      ctx!.textAlign = 'right';
+      ctx!.fillText('Operación conectada', compact ? width - 16 : width * 0.945, 28);
+
+      let coreGlow = 0;
+
+      // Draw Bezier routes + slow continuous loop pulses
+      for (const link of LINKS) {
+        const a = getNodePos(nodeMap.get(link.from)!);
+        const b = getNodePos(nodeMap.get(link.to)!);
+        const active = isLinkActive(link);
+        const midX = (a.x + b.x) / 2;
+
+        ctx!.beginPath();
+        ctx!.moveTo(a.x, a.y);
+        ctx!.bezierCurveTo(midX, a.y, midX, b.y, b.x, b.y);
+
+        if (active) {
+          ctx!.strokeStyle =
+            link.from === 'core'
+              ? 'rgba(201, 162, 39, 0.34)'
+              : 'rgba(116, 146, 194, 0.28)';
+          ctx!.lineWidth = 1.5;
+        } else {
+          ctx!.strokeStyle = 'rgba(238, 241, 247, 0.05)';
+          ctx!.lineWidth = 1;
+        }
+        ctx!.stroke();
+
+        // Single calm travelling pulse per active route on the 7.5s loop
+        if (active && !reduced) {
+          const t = (loopT + link.phaseOffset) % 1;
+          const isSignal = link.from === 'core';
+          const pt = bezierPoint(a.x, a.y, midX, a.y, midX, b.y, b.x, b.y, t);
+          const tailT = Math.max(0, t - 0.14);
+          const tailPt = bezierPoint(a.x, a.y, midX, a.y, midX, b.y, b.x, b.y, tailT);
+
+          // Pulse proximity boosts 3D core glow softly when arriving/leaving
+          if (link.to === 'core' && t > 0.85) {
+            coreGlow = Math.max(coreGlow, (t - 0.85) / 0.15);
+          }
+
+          const grad = ctx!.createLinearGradient(tailPt.x, tailPt.y, pt.x, pt.y);
+          if (isSignal) {
+            grad.addColorStop(0, 'rgba(201, 162, 39, 0)');
+            grad.addColorStop(1, 'rgba(224, 190, 82, 0.92)');
+          } else {
+            grad.addColorStop(0, 'rgba(116, 146, 194, 0)');
+            grad.addColorStop(1, 'rgba(164, 192, 236, 0.88)');
+          }
+
+          ctx!.beginPath();
+          ctx!.moveTo(tailPt.x, tailPt.y);
+          ctx!.lineTo(pt.x, pt.y);
+          ctx!.strokeStyle = grad;
+          ctx!.lineWidth = 2.6;
+          ctx!.lineCap = 'round';
+          ctx!.stroke();
+
+          ctx!.beginPath();
+          ctx!.arc(pt.x, pt.y, isSignal ? 3.5 : 3, 0, Math.PI * 2);
+          ctx!.fillStyle = isSignal ? '#e0be52' : '#a4c0ec';
+          ctx!.fill();
+        }
+      }
+
+      // Draw nodes
+      for (const node of NODES) {
+        const { x, y } = getNodePos(node);
+        const active = isNodeActive(node);
+        const isSelected = node.id === selectedNodeId || node.id === hoveredNodeId;
+
+        if (node.col === 'core') {
+          const coreR = compact ? 36 : 52;
+          draw3DCore(ctx!, x, y - 6, coreR, rotAngle, coreGlow);
+
+          ctx!.font = '700 13.5px "Cabinet Grotesk", system-ui, sans-serif';
+          ctx!.fillStyle = '#eef1f7';
+          ctx!.textAlign = 'center';
+          ctx!.fillText(node.label, x, y + coreR + 18);
+          if (!compact) {
+            ctx!.font = '400 11.5px "Satoshi", system-ui, sans-serif';
+            ctx!.fillStyle = '#9aa5ba';
+            ctx!.fillText(node.sub, x, y + coreR + 35);
+          }
+          continue;
+        }
+
+        const boxW = compact ? 112 : 196;
+        const boxH = compact ? 46 : 58;
+        const bx = x - boxW / 2;
+        const by = y - boxH / 2;
+
+        ctx!.beginPath();
+        ctx!.roundRect(bx, by, boxW, boxH, 9);
+        ctx!.fillStyle = active ? '#0d111b' : '#090c14';
+        ctx!.fill();
+        ctx!.strokeStyle = isSelected
+          ? '#c9a227'
+          : active
+            ? node.col === 'target'
+              ? 'rgba(201, 162, 39, 0.38)'
+              : 'rgba(238, 241, 247, 0.18)'
+            : 'rgba(238, 241, 247, 0.06)';
+        ctx!.lineWidth = isSelected ? 1.6 : 1;
+        ctx!.stroke();
+
+        // Connection port dot
+        const portX = node.col === 'source' ? bx + boxW : bx;
+        ctx!.beginPath();
+        ctx!.arc(portX, y, 3, 0, Math.PI * 2);
+        ctx!.fillStyle = active
+          ? node.col === 'target'
+            ? '#c9a227'
+            : '#7492c2'
+          : 'rgba(238, 241, 247, 0.15)';
+        ctx!.fill();
+
+        // Icon badge inside node (desktop)
+        const iconColor = active
+          ? node.col === 'target'
+            ? '#d8b649'
+            : '#9ab8e8'
+          : '#56627a';
+
+        if (!compact && node.icon) {
+          ctx!.beginPath();
+          ctx!.roundRect(bx + 11, y - 16, 32, 32, 6);
+          ctx!.fillStyle = '#090c14';
+          ctx!.fill();
+          ctx!.strokeStyle = 'rgba(238, 241, 247, 0.08)';
+          ctx!.lineWidth = 1;
+          ctx!.stroke();
+          drawNodeIcon(ctx!, node.icon, bx + 27, y, iconColor);
+        }
+
+        const textX = compact ? bx + 10 : bx + 53;
+        ctx!.textAlign = 'left';
+        ctx!.font = `700 ${compact ? 11 : 13}px "Cabinet Grotesk", system-ui, sans-serif`;
+        ctx!.fillStyle = active ? '#eef1f7' : '#69758d';
+        ctx!.fillText(node.label, textX, by + (compact ? 27 : 25));
+
+        if (!compact) {
+          ctx!.font = '400 11.5px "Satoshi", system-ui, sans-serif';
+          ctx!.fillStyle = active ? '#9aa5ba' : '#4f5a70';
+          ctx!.fillText(node.sub, textX, by + 43);
+        }
+      }
+    }
+
+    function hitTest(clientX: number, clientY: number): string | null {
+      const rect = canvas!.getBoundingClientRect();
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+      const compact = width < 680;
+
+      for (const node of NODES) {
+        const { x, y } = getNodePos(node);
+        if (node.col === 'core') {
+          const r = compact ? 42 : 58;
+          if (Math.hypot(mx - x, my - y) <= r) return node.id;
+        } else {
+          const bw = compact ? 112 : 196;
+          const bh = compact ? 46 : 58;
+          if (mx >= x - bw / 2 && mx <= x + bw / 2 && my >= y - bh / 2 && my <= y + bh / 2) {
+            return node.id;
+          }
+        }
+      }
+      return null;
+    }
+
+    function tick(now: number) {
+      if (!inView || reduced) {
+        rafId = 0;
+        return;
+      }
+      draw(now);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+      if (!rafId && !reduced) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeMode = btn.dataset.topoMode ?? 'all';
+        selectedNodeId = null;
+        modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        draw(performance.now());
+      });
+    });
+
+    const onPointerMove = (e: PointerEvent) => {
+      const hit = hitTest(e.clientX, e.clientY);
+      hoveredNodeId = hit;
+      canvas!.style.cursor = hit ? 'pointer' : 'default';
+      if (reduced) draw(performance.now());
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      const hit = hitTest(e.clientX, e.clientY);
+      selectedNodeId = hit === selectedNodeId ? null : hit;
+      draw(performance.now());
+    };
+
+    const onPointerLeave = () => {
+      hoveredNodeId = null;
+      canvas!.style.cursor = 'default';
+      if (reduced) draw(performance.now());
+    };
+
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointerleave', onPointerLeave);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+        if (inView) startLoop();
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(root);
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    resize();
+    startLoop();
+
+    window.addEventListener('pagehide', () => {
+      cancelAnimationFrame(rafId);
+      io.disconnect();
+      ro.disconnect();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSignalTopology, { once: true });
+  } else {
+    initSignalTopology();
+  }
+</script>
+
+<style>
+  .topo-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem 2.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .topo-title {
+    font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+    line-height: 1.12;
+    max-width: 24ch;
+  }
+
+  .topo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .topo-btn {
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-strong);
+    background-color: transparent;
+    color: var(--muted);
+    font-family: var(--f-body);
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 150ms var(--ease-std),
+      color 150ms var(--ease-std),
+      background-color 150ms var(--ease-std);
+  }
+
+  .topo-btn:hover {
+    color: var(--ink);
+    border-color: rgba(238, 241, 247, 0.32);
+  }
+
+  .topo-btn.is-active {
+    background-color: var(--surface-inset);
+    border-color: rgba(201, 162, 39, 0.65);
+    color: var(--signal-ink);
+  }
+
+  .topo-shell {
+    background-color: var(--surface-inset);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+
+  .topo-canvas {
+    display: block;
+    width: 100%;
+    height: 460px;
+  }
+
+  @media (max-width: 680px) {
+    .topo-canvas {
+      height: 380px;
+    }
+  }
+</style>

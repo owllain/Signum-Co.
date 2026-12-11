@@ -1,0 +1,26 @@
+{
+  "order": 3,
+  "slug": "automatizacion-rpa",
+  "name": "Automatización de procesos e integraciones",
+  "shortTitle": "Automatización y RPA",
+  "summary": "Eliminamos la doble digitación y los cuellos de botella conectando sus sistemas actuales con flujos confiables, trazables y fáciles de supervisar.",
+  "problem": "Equipos valiosos copiando datos entre correos, facturas, ERP y hojas de Excel con alto riesgo de error humano.",
+  "capabilities": [
+    "Flujos de aprobación documental, alertas y seguimiento de estados en Microsoft 365",
+    "Integraciones bidireccionales mediante APIs entre ERP, CRM y bases de datos",
+    "Automatización de tareas repetitivas (RPA) y conciliaciones programadas",
+    "Manejo de excepciones, reintentos y bitácora completa de cada ejecución"
+  ],
+  "pipeline": [
+    { "step": "Mapeo operativo", "detail": "Detección de cuellos de botella y excepciones" },
+    { "step": "Diseño de flujo", "detail": "Reglas, validaciones y permisos de acceso" },
+    { "step": "Piloto controlado", "detail": "Pruebas paralelas con datos reales" },
+    { "step": "Operación estable", "detail": "Monitoreo de fallos y autonomía interna" }
+  ],
+  "outcomes": [
+    { "label": "Doble digitación", "value": "Eliminada en origen" },
+    { "label": "Trazabilidad", "value": "Registro por evento" },
+    { "label": "Continuidad", "value": "Sin detener sistemas" }
+  ],
+  "stack": "Power Platform, Microsoft 365, .NET Workers, Webhooks, REST APIs, Python"
+}

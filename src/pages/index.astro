@@ -1,0 +1,318 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SignalHero from '../components/sections/SignalHero.astro';
+import SignalTopology from '../components/sections/SignalTopology.astro';
+import FunnelSection from '../components/sections/FunnelSection.astro';
+import ClosingCta from '../components/sections/ClosingCta.astro';
+import { SITE } from '../data/site';
+
+const servicios = (await getCollection('servicios')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const questions = [
+  {
+    q: '¿Qué campaña o canal trajo realmente las últimas ventas del mes?',
+    a: 'Muchos negocios miden clics y visitas, pero sus formularios, WhatsApp y CRM no están conectados para atribuir ingresos reales.',
+  },
+  {
+    q: '¿Cuántas horas semanales se pierden cruzando hojas de Excel que no coinciden?',
+    a: 'Cuando finanzas, ventas y operaciones trabajan sobre copias distintas, las decisiones se retrasan y el margen se vuelve difuso.',
+  },
+  {
+    q: '¿Sus sistemas actuales se comunican entre sí o dependen de copiar datos a mano?',
+    a: 'Conectar ERP, CRM y flujos de aprobación elimina errores repetitivos sin obligar a reemplazar toda su plataforma de golpe.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Diagnóstico sin costo',
+    desc: 'Revisamos sus fuentes de datos, procesos críticos y sistemas actuales para priorizar impacto.',
+    timing: '15 minutos',
+  },
+  {
+    title: 'Propuesta cerrada',
+    desc: 'Documento concreto con alcance técnico, entregables por semana e inversión fija.',
+    timing: 'En 48 horas',
+  },
+  {
+    title: 'Implementación gradual',
+    desc: 'Avances verificables cada semana sin interrumpir la operación diaria de su equipo.',
+    timing: 'Semanas 1 a 5',
+  },
+  {
+    title: 'Transferencia y control',
+    desc: 'Documentación, capacitación y propiedad total del código, modelos y tableros.',
+    timing: 'Autonomía plena',
+  },
+];
+---
+
+<BaseLayout
+  title={`${SITE.name} — Datos, software a medida, automatización e IA`}
+  description={SITE.description}
+  canonicalPath="/"
+>
+  <SignalHero />
+
+  <!-- Topología animada tipo Wireshark: conexiones vivas entre fuentes, núcleo Signum y destinos -->
+  <SignalTopology />
+
+  <!-- Preguntas reales de negocio — editorial limpio, sin tarjetas genéricas -->
+  <section class="section" aria-labelledby="questions-heading">
+    <div class="wrap">
+      <h2 id="questions-heading" class="sec-h2" data-split="heading">
+        Preguntas que la mayoría de operaciones no puede responder hoy.
+      </h2>
+      <ul class="questions-grid">
+        {questions.map((item) => (
+          <li class="question-item">
+            <h3 class="question-item__q">{item.q}</h3>
+            <p class="question-item__a">{item.a}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Capacidades de la firma en filas editoriales con split sticky (inspirado en el original + disciplina P1) -->
+  <section class="section" aria-labelledby="capabilities-heading">
+    <div class="wrap split-section">
+      <div class="split-section__head">
+        <h2 id="capabilities-heading" class="sec-h2" data-split="heading">
+          Cuatro capacidades técnicas bajo un mismo estándar de ingeniería.
+        </h2>
+        <p class="split-section__intro">
+          Trabajamos sobre lo que su organización ya utiliza. No proponemos rehacer plataformas completas cuando una arquitectura precisa resuelve el problema.
+        </p>
+        <div class="split-section__cta">
+          <a href="/servicios/" class="btn btn-secondary">Ver alcance y arquitectura</a>
+        </div>
+      </div>
+
+      <div class="cap-rows">
+        {servicios.map(({ data }) => (
+          <article class="cap-row">
+            <h3 class="cap-row__title">{data.name}</h3>
+            <p class="cap-row__summary">{data.summary}</p>
+            <p class="cap-row__stack">{data.stack}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="section-band">
+    <FunnelSection />
+  </div>
+
+  <!-- Proceso secuencial real (numeración justificada por orden cronológico) -->
+  <section class="section" aria-labelledby="process-heading">
+    <div class="wrap">
+      <div class="process-head">
+        <h2 id="process-heading" class="sec-h2" data-split="heading">
+          Un método claro, sin cajas negras ni sorpresas de alcance.
+        </h2>
+        <a href="/metodologia/" class="btn btn-ghost">Conocer metodología completa</a>
+      </div>
+
+      <ol class="process-list">
+        {steps.map((step, index) => (
+          <li class="process-step">
+            <span class="process-step__num tabular">{index + 1}</span>
+            <h3 class="process-step__title">{step.title}</h3>
+            <p class="process-step__desc">{step.desc}</p>
+            <span class="process-step__timing">{step.timing}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <ClosingCta />
+</BaseLayout>
+
+<style>
+  .sec-h2 {
+    font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+    line-height: 1.12;
+    max-width: 24ch;
+  }
+
+  .questions-grid {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+
+  .question-item {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .question-item__q {
+    font-size: 1.28rem;
+    line-height: 1.28;
+    font-weight: 700;
+  }
+
+  .question-item__a {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  .split-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .split-section__head {
+    position: sticky;
+    top: calc(var(--nav-h) + 2.5rem);
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .split-section__intro {
+    color: var(--muted);
+    max-width: 42ch;
+  }
+
+  .split-section__cta {
+    margin-top: 0.25rem;
+  }
+
+  .cap-rows {
+    border-top: 1px solid var(--line);
+  }
+
+  .cap-row {
+    position: relative;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    gap: 0.7rem;
+    transition: border-color 200ms var(--ease-std);
+  }
+
+  .cap-row::before {
+    content: "";
+    position: absolute;
+    left: -1rem;
+    top: 2rem;
+    bottom: 2rem;
+    width: 2px;
+    background-color: var(--signal);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 240ms var(--ease-out-expo);
+  }
+
+  .cap-row:hover::before {
+    transform: scaleY(1);
+  }
+
+  .cap-row__title {
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+
+  .cap-row__summary {
+    color: var(--muted);
+    max-width: 58ch;
+  }
+
+  .cap-row__stack {
+    font-size: 0.86rem;
+    color: var(--subtle);
+  }
+
+  .process-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+  }
+
+  .process-list {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .process-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .process-step__num {
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--signal-ink);
+    line-height: 1;
+  }
+
+  .process-step__title {
+    font-size: 1.18rem;
+    line-height: 1.25;
+  }
+
+  .process-step__desc {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .process-step__timing {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.84rem;
+    color: var(--subtle);
+  }
+
+  @media (max-width: 960px) {
+    .questions-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .split-section {
+      grid-template-columns: 1fr;
+    }
+
+    .split-section__head {
+      position: static;
+    }
+
+    .cap-row::before {
+      display: none;
+    }
+
+    .process-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .process-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
