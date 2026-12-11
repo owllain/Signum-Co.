@@ -3,24 +3,30 @@
   "slug": "software-medida",
   "name": "Software empresarial a la medida",
   "shortTitle": "Software a medida",
-  "summary": "Diseñamos y construimos aplicaciones internas, portales operativos y APIs robustas que se adaptan exactamente a la forma en que opera su negocio.",
-  "problem": "Procesos críticos atrapados en herramientas genéricas que no encajan o sistemas heredados difíciles de mantener.",
+  "summary": "Creamos portales, herramientas internas y sistemas diseñados alrededor de cómo trabaja su empresa para atender más clientes sin multiplicar el esfuerzo operativo.",
+  "problem": "Muchas empresas intentan forzar su operación dentro de programas genéricos que cobran licencias caras por funciones que no usan, mientras el equipo termina resolviendo lo importante por fuera en correos y chats.",
+  "problemSymptoms": [
+    "Procesos clave frenados por herramientas rígidas que no se adaptan al negocio",
+    "Información de clientes, pedidos o expedientes repartida en múltiples pantallas",
+    "Sistemas antiguos lentos que dificultan crecer o abrir nuevas líneas de servicio"
+  ],
+  "businessImpact": "Obtiene una plataforma rápida, ordenada y pensada para su equipo que reduce errores, acelera la atención al cliente y acompaña el crecimiento sin ataduras.",
   "capabilities": [
-    "Portales operativos, expedientes digitales y herramientas internas en React y .NET",
-    "APIs seguras con control de roles, bitácoras de auditoría y pruebas automatizadas",
-    "Modernización gradual de sistemas heredados sin detener la operación diaria",
-    "Arquitectura documentada, código limpio y despliegue continuo en la nube"
+    "Portales operativos y expedientes digitales adaptados exactamente a su flujo",
+    "Herramientas internas rápidas y fáciles de usar desde computadora o celular",
+    "Modernización gradual de sistemas existentes sin detener su operación diaria",
+    "Control de permisos, historial de cambios y respaldo seguro en la nube"
   ],
   "pipeline": [
-    { "step": "Arquitectura", "detail": "Alcance funcional, modelo de datos y seguridad" },
-    { "step": "Base ejecutable", "detail": "Módulo inicial validado con usuarios reales" },
-    { "step": "Iteración semanal", "detail": "Entregas demostrables sin cajas negras" },
-    { "step": "Producción", "detail": "Repositorio, pruebas y manual de operación" }
+    { "step": "Diseño funcional", "detail": "Mapeamos cómo trabaja su equipo y qué necesita" },
+    { "step": "Primera versión", "detail": "Módulo inicial probado con usuarios reales" },
+    { "step": "Avances semanales", "detail": "Entregas visibles para ajustar sobre la marcha" },
+    { "step": "Puesta en marcha", "detail": "Entrega de código, manuales y acompañamiento" }
   ],
   "outcomes": [
-    { "label": "Entregas", "value": "Avances semanales" },
-    { "label": "Seguridad", "value": "Roles y trazabilidad" },
-    { "label": "Código fuente", "value": "100% suyo" }
+    { "label": "Ritmo de entrega", "value": "Avances cada semana" },
+    { "label": "Control operativo", "value": "Roles y trazabilidad" },
+    { "label": "Código fuente", "value": "100% propiedad suya" }
   ],
-  "stack": ".NET, C#, TypeScript, React, Astro, SQL Server, PostgreSQL, Azure, AWS"
+  "stack": ".NET, React, TypeScript, Astro, SQL Server, PostgreSQL, Azure, AWS"
 }

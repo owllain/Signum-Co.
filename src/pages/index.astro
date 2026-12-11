@@ -82,13 +82,13 @@ const steps = [
     <div class="wrap split-section">
       <div class="split-section__head">
         <h2 id="capabilities-heading" class="sec-h2" data-split="heading">
-          Cuatro capacidades técnicas bajo un mismo estándar de ingeniería.
+          Cuatro formas concretas de hacer crecer y ordenar su empresa.
         </h2>
         <p class="split-section__intro">
-          Trabajamos sobre lo que su organización ya utiliza. No proponemos rehacer plataformas completas cuando una arquitectura precisa resuelve el problema.
+          La tecnología es el medio, no el fin. Trabajamos sobre lo que su negocio ya usa para ahorrar horas semanales, dar visibilidad a la gerencia y eliminar fricciones operativas.
         </p>
         <div class="split-section__cta">
-          <a href="/servicios/" class="btn btn-secondary">Ver alcance y arquitectura</a>
+          <a href="/servicios/" class="btn btn-secondary">Ver soluciones en detalle</a>
         </div>
       </div>
 
@@ -97,7 +97,7 @@ const steps = [
           <article class="cap-row">
             <h3 class="cap-row__title">{data.name}</h3>
             <p class="cap-row__summary">{data.summary}</p>
-            <p class="cap-row__stack">{data.stack}</p>
+            <p class="cap-row__impact">{data.businessImpact}</p>
           </article>
         ))}
       </div>
@@ -232,9 +232,10 @@ const steps = [
     max-width: 58ch;
   }
 
-  .cap-row__stack {
-    font-size: 0.86rem;
-    color: var(--subtle);
+  .cap-row__impact {
+    font-size: 0.9rem;
+    color: var(--signal-ink);
+    max-width: 58ch;
   }
 
   .process-head {

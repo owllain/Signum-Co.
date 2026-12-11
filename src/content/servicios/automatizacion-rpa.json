@@ -3,24 +3,30 @@
   "slug": "automatizacion-rpa",
   "name": "Automatización de procesos e integraciones",
   "shortTitle": "Automatización y RPA",
-  "summary": "Eliminamos la doble digitación y los cuellos de botella conectando sus sistemas actuales con flujos confiables, trazables y fáciles de supervisar.",
-  "problem": "Equipos valiosos copiando datos entre correos, facturas, ERP y hojas de Excel con alto riesgo de error humano.",
+  "summary": "Conectamos sus herramientas actuales y automatizamos tareas repetitivas para que su equipo deje de copiar datos a mano y dedique su tiempo a vender y atender clientes.",
+  "problem": "Cuando las plataformas no se hablan entre sí, personas valiosas terminan pasando facturas, solicitudes y registros manualmente de un sistema a otro, generando atrasos, reprocesos y desgaste diario.",
+  "problemSymptoms": [
+    "Doble digitación diaria entre correos, facturas, ERP, CRM y hojas de cálculo",
+    "Aprobaciones internas detenidas porque nadie sabe en qué estado está cada solicitud",
+    "Errores humanos costosos en tareas repetitivas que deberían ocurrir solas"
+  ],
+  "businessImpact": "Ahorra decenas de horas al mes, elimina cuellos de botella en aprobaciones y logra que toda su operación fluya con orden y registro automático.",
   "capabilities": [
-    "Flujos de aprobación documental, alertas y seguimiento de estados en Microsoft 365",
-    "Integraciones bidireccionales mediante APIs entre ERP, CRM y bases de datos",
-    "Automatización de tareas repetitivas (RPA) y conciliaciones programadas",
-    "Manejo de excepciones, reintentos y bitácora completa de cada ejecución"
+    "Aprobaciones documentales, notificaciones y seguimiento automático de estados",
+    "Sincronización directa entre ERP, CRM, facturación y Microsoft 365",
+    "Bots para tareas repetitivas, conciliaciones y envío ordenado de reportes",
+    "Alertas automáticas ante excepciones y bitácora completa de cada proceso"
   ],
   "pipeline": [
-    { "step": "Mapeo operativo", "detail": "Detección de cuellos de botella y excepciones" },
-    { "step": "Diseño de flujo", "detail": "Reglas, validaciones y permisos de acceso" },
-    { "step": "Piloto controlado", "detail": "Pruebas paralelas con datos reales" },
-    { "step": "Operación estable", "detail": "Monitoreo de fallos y autonomía interna" }
+    { "step": "Mapeo de tiempos", "detail": "Detectamos las tareas manuales que más frenan" },
+    { "step": "Flujo ordenado", "detail": "Reglas claras, validaciones y permisos" },
+    { "step": "Prueba en paralelo", "detail": "Validación segura con casos reales de su negocio" },
+    { "step": "Operación continua", "detail": "Flujos estables y fáciles de supervisar" }
   ],
   "outcomes": [
-    { "label": "Doble digitación", "value": "Eliminada en origen" },
-    { "label": "Trazabilidad", "value": "Registro por evento" },
-    { "label": "Continuidad", "value": "Sin detener sistemas" }
+    { "label": "Trabajo repetitivo", "value": "Eliminado en origen" },
+    { "label": "Seguimiento", "value": "Visibilidad por etapa" },
+    { "label": "Continuidad", "value": "Sobre sus sistemas actuales" }
   ],
-  "stack": "Power Platform, Microsoft 365, .NET Workers, Webhooks, REST APIs, Python"
+  "stack": "Microsoft 365, Power Platform, APIs REST, .NET, Python, Webhooks"
 }

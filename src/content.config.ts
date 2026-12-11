@@ -10,6 +10,8 @@ const servicios = defineCollection({
     shortTitle: z.string(),
     summary: z.string(),
     problem: z.string(),
+    problemSymptoms: z.array(z.string()).length(3),
+    businessImpact: z.string(),
     capabilities: z.array(z.string()).length(4),
     pipeline: z.array(
       z.object({

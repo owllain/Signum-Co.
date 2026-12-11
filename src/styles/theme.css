@@ -12,38 +12,38 @@
   --font-sans: "Satoshi", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 
-  --color-ground: #07090f;
-  --color-surface: #0d111b;
-  --color-surface-elevated: #131927;
-  --color-ink: #eef1f7;
-  --color-muted: #9aa5ba;
-  --color-subtle: #7e8ba3;
-  --color-signal: #c9a227;
-  --color-signal-bright: #e0be52;
-  --color-signal-ink: #d8b649;
-  --color-slate-tech: #4a628a;
+  --color-ground: #0a0f1a;
+  --color-surface: #111828;
+  --color-surface-elevated: #172136;
+  --color-ink: #f2f5fa;
+  --color-muted: #aeb9ce;
+  --color-subtle: #8896b0;
+  --color-signal: #d4af37;
+  --color-signal-bright: #ecc95c;
+  --color-signal-ink: #e4c158;
+  --color-slate-tech: #5673a3;
 }
 
 :root {
   color-scheme: dark;
 
-  --ground: #07090f; /* avoid-ai-design-ignore: SD9 */
-  --surface: #0d111b;
-  --surface-elevated: #131927;
-  --surface-inset: #090c14;
+  --ground: #0a0f1a; /* avoid-ai-design-ignore: SD9 */
+  --surface: #111828;
+  --surface-elevated: #172136;
+  --surface-inset: #0d1322;
 
-  --ink: #eef1f7;
-  --muted: #9aa5ba;
-  --subtle: #7e8ba3;
+  --ink: #f2f5fa;
+  --muted: #aeb9ce;
+  --subtle: #8896b0;
 
-  --line: rgba(238, 241, 247, 0.10);
-  --line-strong: rgba(238, 241, 247, 0.18);
+  --line: rgba(242, 245, 250, 0.12);
+  --line-strong: rgba(242, 245, 250, 0.22);
 
-  --signal: #c9a227;
-  --signal-bright: #e0be52;
-  --signal-ink: #d8b649;
-  --signal-tint: rgba(201, 162, 39, 0.12);
-  --slate-tech: #4a628a;
+  --signal: #d4af37;
+  --signal-bright: #ecc95c;
+  --signal-ink: #e4c158;
+  --signal-tint: rgba(212, 175, 55, 0.14);
+  --slate-tech: #5673a3;
 
   --f-display: "Cabinet Grotesk", system-ui, -apple-system, sans-serif;
   --f-body: "Satoshi", system-ui, -apple-system, sans-serif;
@@ -75,6 +75,10 @@
     margin: 0;
     min-height: 100svh;
     background-color: var(--ground); /* avoid-ai-design-ignore: SD9 */
+    background-image:
+      radial-gradient(ellipse 80% 42% at 50% -10%, rgba(86, 115, 163, 0.18), transparent 72%),
+      radial-gradient(ellipse 46% 32% at 82% 8%, rgba(212, 175, 55, 0.08), transparent 70%);
+    background-repeat: no-repeat;
     color: var(--ink);
     font-family: var(--f-body);
     font-size: 1.0625rem;
@@ -232,6 +236,27 @@
 .split-line-mask {
   overflow: hidden;
   display: block;
+}
+
+/* Subtle architectural skeleton shimmer while canvases initialize */
+@keyframes signum-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-pulse {
+  background: linear-gradient(
+    90deg,
+    rgba(242, 245, 250, 0.035) 25%,
+    rgba(242, 245, 250, 0.085) 50%,
+    rgba(242, 245, 250, 0.035) 75%
+  );
+  background-size: 200% 100%;
+  animation: signum-shimmer 1.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

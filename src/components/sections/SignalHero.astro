@@ -9,7 +9,7 @@ import OrbitalType from '../ui/OrbitalType.astro';
         Convertimos datos dispersos y procesos manuales en ventaja medible.
       </h1>
       <p class="hero__lead">
-        Diseñamos infraestructura de datos, software empresarial, automatización e inteligencia artificial para organizaciones que toman decisiones con evidencia.
+        Ayudamos a las empresas a crecer organizando su información, automatizando tareas repetitivas y creando herramientas a la medida que hacen más ágil cada área del negocio.
       </p>
       <div class="hero__actions">
         <a href="/contacto/" class="btn btn-primary">Agendar diagnóstico gratis</a>
@@ -50,8 +50,8 @@ import OrbitalType from '../ui/OrbitalType.astro';
   .hero__layout {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: clamp(1.5rem, 3.5vw, 3rem);
     align-items: center;
   }
 
@@ -119,6 +119,14 @@ import OrbitalType from '../ui/OrbitalType.astro';
   }
 
   @media (max-width: 560px) {
+    .hero {
+      padding-block: 2rem 3rem;
+    }
+
+    .hero__actions .btn {
+      width: 100%;
+    }
+
     .hero__proof {
       grid-template-columns: 1fr;
       gap: 0.85rem;

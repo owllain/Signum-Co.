@@ -50,6 +50,10 @@ const { rings = defaultRings } = Astro.props;
 ---
 
 <div class="orbital-wrap" data-orbital-root data-rings={JSON.stringify(rings)}>
+  <div class="orbital-skeleton" data-orbital-skeleton aria-hidden="true">
+    <div class="orbital-skeleton__ring"></div>
+    <div class="orbital-skeleton__core skeleton-pulse"></div>
+  </div>
   <canvas
     class="orbital-canvas"
     data-orbital-canvas
@@ -138,7 +142,8 @@ const { rings = defaultRings } = Astro.props;
 
       function resize() {
         const rect = root.getBoundingClientRect();
-        size = Math.max(280, Math.min(520, rect.width));
+        const maxCap = window.innerWidth < 640 ? 360 : 600;
+        size = Math.max(280, Math.min(maxCap, rect.width));
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas!.width = Math.round(size * dpr);
         canvas!.height = Math.round(size * dpr);
@@ -235,9 +240,9 @@ const { rings = defaultRings } = Astro.props;
         ctx!.clearRect(0, 0, size, size);
         const cx = size / 2;
         const cy = size / 2;
-        const baseR = size * 0.37;
+        const baseR = size * 0.40;
         const fov = size * 1.7;
-        const fontSize = Math.max(13, Math.round(size * 0.04));
+        const fontSize = Math.max(14, Math.round(size * 0.043));
 
         const backGlyphs: GlyphDraw[] = [];
         const frontGlyphs: GlyphDraw[] = [];
@@ -388,6 +393,7 @@ const { rings = defaultRings } = Astro.props;
       ro.observe(canvas);
 
       resize();
+      root.classList.add('is-ready');
       if (!reduced) startLoop();
 
       window.addEventListener('pagehide', () => {
@@ -409,15 +415,51 @@ const { rings = defaultRings } = Astro.props;
   .orbital-wrap {
     position: relative;
     width: 100%;
+    min-height: 320px;
     display: grid;
-    justify-items: center;
+    place-items: center;
     user-select: none;
   }
 
+  .orbital-skeleton {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    transition: opacity 280ms var(--ease-std);
+  }
+
+  .orbital-wrap.is-ready .orbital-skeleton {
+    opacity: 0;
+  }
+
+  .orbital-skeleton__ring {
+    position: absolute;
+    width: min(72%, 340px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+  }
+
+  .orbital-skeleton__core {
+    width: min(46%, 220px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+
   .orbital-canvas {
+    position: relative;
     display: block;
     cursor: grab;
     touch-action: none;
+    opacity: 0;
+    transition: opacity 280ms var(--ease-std);
+  }
+
+  .orbital-wrap.is-ready .orbital-canvas {
+    opacity: 1;
   }
 
   .orbital-canvas.is-dragging {

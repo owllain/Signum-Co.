@@ -14,7 +14,8 @@ import FuzzyText from '../components/interactive/FuzzyText';
       <div class="not-found__fuzzy">
         <FuzzyText
           client:load
-          color="#c9a227"
+          text="404"
+          color="#d4af37"
           colorSplit={0}
           trigger="hover"
           direction="horizontal"
@@ -32,9 +33,7 @@ import FuzzyText from '../components/interactive/FuzzyText';
           glitchMode={false}
           glitchInterval={2000}
           glitchDuration={200}
-        >
-          404
-        </FuzzyText>
+        />
       </div>
 
       <h1 class="not-found__title">No encontramos esta señal.</h1>
@@ -87,7 +86,17 @@ import FuzzyText from '../components/interactive/FuzzyText';
 
   @media (max-width: 640px) {
     .not-found__fuzzy {
-      margin-left: -24px;
+      margin-left: 0;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .not-found__actions {
+      width: 100%;
+    }
+
+    .not-found__actions .btn {
+      width: 100%;
     }
   }
 </style>

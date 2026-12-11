@@ -1,26 +1,32 @@
 {
   "order": 4,
   "slug": "ia-aplicada",
-  "name": "Inteligencia artificial aplicada a la operación",
+  "name": "Inteligencia artificial aplicada al negocio",
   "shortTitle": "IA aplicada",
-  "summary": "Implementamos modelos de lenguaje sobre sus propios documentos y datos con controles claros, evitando prototipos vistosos que nunca llegan a producción.",
-  "problem": "Equipos saturados respondiendo consultas repetitivas, clasificando tickets o resumiendo información dispersa en cientos de archivos.",
+  "summary": "Ponemos la inteligencia artificial a trabajar en tareas concretas de su empresa —atender consultas, clasificar solicitudes y resumir información— con resultados medibles y privacidad garantizada.",
+  "problem": "Muchos equipos pierden tiempo buscando respuestas en cientos de documentos, redactando las mismas respuestas una y otra vez o clasificando correos y tickets manualmente, mientras desconfían de implementar IA sin control.",
+  "problemSymptoms": [
+    "Respuestas lentas a clientes o colaboradores por depender de búsquedas manuales",
+    "Bandejas saturadas de correos, cotizaciones y tickets sin prioridad clara",
+    "Temor a usar herramientas de IA públicas que expongan información confidencial"
+  ],
+  "businessImpact": "Acelera la atención y el análisis interno en minutos, libera horas del equipo para tareas de mayor valor y mantiene la información privada bajo control total.",
   "capabilities": [
-    "Asistentes internos de consulta sobre manuales, políticas y contratos propios",
-    "Clasificación y enrutamiento automático de correos, tickets y solicitudes",
-    "Generación asistida de resúmenes ejecutivos a partir de métricas conciliadas",
-    "Evaluación de precisión, privacidad de datos y control estricto de costos"
+    "Asistentes privados entrenados con los manuales, políticas y catálogos de su empresa",
+    "Clasificación y priorización automática de correos, consultas y solicitudes",
+    "Resúmenes ejecutivos automáticos a partir de sus reportes e indicadores",
+    "Implementación segura con control de costos, privacidad y capacitación al equipo"
   ],
   "pipeline": [
-    { "step": "Caso acotado", "detail": "Selección de tarea con retorno verificable" },
-    { "step": "Datos privados", "detail": "Indexación controlada sin exponer información" },
-    { "step": "Evaluación", "detail": "Pruebas contra casos reales antes de abrir acceso" },
-    { "step": "Integración", "detail": "Conexión al flujo diario y capacitación al equipo" }
+    { "step": "Caso de alto valor", "detail": "Elegimos una tarea concreta con ahorro inmediato" },
+    { "step": "Entorno privado", "detail": "Conectamos sus documentos sin exponer datos" },
+    { "step": "Validación real", "detail": "Medimos precisión con preguntas reales de su equipo" },
+    { "step": "Adopción diaria", "detail": "Integración al flujo habitual y capacitación" }
   ],
   "outcomes": [
-    { "label": "Privacidad", "value": "Datos aislados" },
-    { "label": "Despliegue", "value": "Piloto en semanas" },
-    { "label": "Criterio", "value": "Medido por precisión" }
+    { "label": "Confidencialidad", "value": "Datos siempre privados" },
+    { "label": "Primer resultado", "value": "Piloto en semanas" },
+    { "label": "Enfoque", "value": "Ahorro real de tiempo" }
   ],
-  "stack": "LLMs empresariales, RAG controlado, Python, TypeScript, Azure OpenAI, Gemini API"
+  "stack": "Modelos de lenguaje privados, RAG controlado, Azure OpenAI, Gemini API, Python"
 }

@@ -18,6 +18,21 @@
     </div>
 
     <div class="topo-shell signal-edge" data-topology-root>
+      <div class="topo-skeleton" aria-hidden="true">
+        <div class="topo-skeleton__col">
+          <span class="skeleton-pulse"></span>
+          <span class="skeleton-pulse"></span>
+          <span class="skeleton-pulse"></span>
+          <span class="skeleton-pulse"></span>
+        </div>
+        <div class="topo-skeleton__core skeleton-pulse"></div>
+        <div class="topo-skeleton__col">
+          <span class="skeleton-pulse"></span>
+          <span class="skeleton-pulse"></span>
+          <span class="skeleton-pulse"></span>
+          <span class="skeleton-pulse"></span>
+        </div>
+      </div>
       <canvas
         class="topo-canvas"
         data-topo-canvas
@@ -33,6 +48,7 @@
   interface TopoNode {
     id: string;
     label: string;
+    compactLabel: string;
     sub: string;
     icon?: IconType;
     col: 'source' | 'core' | 'target';
@@ -49,17 +65,17 @@
   }
 
   const NODES: TopoNode[] = [
-    { id: 'erp', label: 'ERP y Finanzas', sub: 'Base de datos y costos', icon: 'db', col: 'source', rx: 0.14, ry: 0.18, groups: ['all', 'automation'] },
-    { id: 'crm', label: 'CRM y Ventas', sub: 'Clientes y pipeline', icon: 'crm', col: 'source', rx: 0.14, ry: 0.40, groups: ['all', 'marketing', 'automation'] },
-    { id: 'mkt', label: 'Marketing y GA4', sub: 'Campañas y tráfico', icon: 'chart', col: 'source', rx: 0.14, ry: 0.62, groups: ['all', 'marketing'] },
-    { id: 'docs', label: 'M365 y Documentos', sub: 'Correos y contratos', icon: 'doc', col: 'source', rx: 0.14, ry: 0.84, groups: ['all', 'automation', 'ai'] },
+    { id: 'erp', label: 'ERP y Finanzas', compactLabel: 'ERP y Finanzas', sub: 'Base de datos y costos', icon: 'db', col: 'source', rx: 0.14, ry: 0.18, groups: ['all', 'automation'] },
+    { id: 'crm', label: 'CRM y Ventas', compactLabel: 'CRM y Ventas', sub: 'Clientes y pipeline', icon: 'crm', col: 'source', rx: 0.14, ry: 0.40, groups: ['all', 'marketing', 'automation'] },
+    { id: 'mkt', label: 'Marketing y GA4', compactLabel: 'Marketing', sub: 'Campañas y tráfico', icon: 'chart', col: 'source', rx: 0.14, ry: 0.62, groups: ['all', 'marketing'] },
+    { id: 'docs', label: 'M365 y Documentos', compactLabel: 'M365 y Docs', sub: 'Correos y contratos', icon: 'doc', col: 'source', rx: 0.14, ry: 0.84, groups: ['all', 'automation', 'ai'] },
 
-    { id: 'core', label: 'Signum Core', sub: 'Motor de señal', col: 'core', rx: 0.50, ry: 0.50, groups: ['all', 'marketing', 'automation', 'ai'] },
+    { id: 'core', label: 'Signum Core', compactLabel: 'Signum Core', sub: 'Motor de señal', col: 'core', rx: 0.50, ry: 0.50, groups: ['all', 'marketing', 'automation', 'ai'] },
 
-    { id: 'bi', label: 'Datos y BI', sub: 'Tableros conciliados', icon: 'bi', col: 'target', rx: 0.86, ry: 0.18, groups: ['all', 'marketing'] },
-    { id: 'app', label: 'Software a Medida', sub: 'Portales y sistemas', icon: 'pc', col: 'target', rx: 0.86, ry: 0.40, groups: ['all', 'automation'] },
-    { id: 'rpa', label: 'Automatización RPA', sub: 'Flujos sin error', icon: 'rpa', col: 'target', rx: 0.86, ry: 0.62, groups: ['all', 'automation'] },
-    { id: 'ai', label: 'IA Aplicada', sub: 'Asistentes y resúmenes', icon: 'ai', col: 'target', rx: 0.86, ry: 0.84, groups: ['all', 'ai', 'marketing'] },
+    { id: 'bi', label: 'Datos y BI', compactLabel: 'Datos y BI', sub: 'Tableros conciliados', icon: 'bi', col: 'target', rx: 0.86, ry: 0.18, groups: ['all', 'marketing'] },
+    { id: 'app', label: 'Software a Medida', compactLabel: 'Software', sub: 'Portales y sistemas', icon: 'pc', col: 'target', rx: 0.86, ry: 0.40, groups: ['all', 'automation'] },
+    { id: 'rpa', label: 'Automatización RPA', compactLabel: 'RPA y Flujos', sub: 'Flujos sin error', icon: 'rpa', col: 'target', rx: 0.86, ry: 0.62, groups: ['all', 'automation'] },
+    { id: 'ai', label: 'IA Aplicada', compactLabel: 'IA Aplicada', sub: 'Asistentes y resúmenes', icon: 'ai', col: 'target', rx: 0.86, ry: 0.84, groups: ['all', 'ai', 'marketing'] },
   ];
 
   const LINKS: TopoLink[] = [
@@ -309,14 +325,18 @@
 
     function getNodePos(node: TopoNode): { x: number; y: number } {
       const compact = width < 680;
-      const x = compact
-        ? node.col === 'source'
-          ? width * 0.17
-          : node.col === 'target'
-            ? width * 0.83
-            : width * 0.5
-        : node.rx * width;
-      return { x, y: node.ry * height };
+      if (compact) {
+        if (node.col === 'core') return { x: width * 0.5, y: height * 0.49 };
+        const colNodes = NODES.filter((n) => n.col === node.col);
+        const idx = colNodes.findIndex((n) => n.id === node.id);
+        const colIdx = idx % 2;
+        const rowIdx = Math.floor(idx / 2);
+        const x = colIdx === 0 ? width * 0.27 : width * 0.73;
+        const baseY = node.col === 'source' ? height * 0.14 : height * 0.75;
+        const y = baseY + rowIdx * 54;
+        return { x, y };
+      }
+      return { x: node.rx * width, y: node.ry * height };
     }
 
     function isLinkActive(link: TopoLink): boolean {
@@ -369,8 +389,8 @@
 
     function resize() {
       const rect = canvas!.getBoundingClientRect();
-      width = Math.max(300, rect.width);
-      height = width < 680 ? 380 : 460;
+      width = Math.max(280, rect.width);
+      height = width < 680 ? 500 : 460;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas!.width = Math.round(width * dpr);
       canvas!.height = Math.round(height * dpr);
@@ -385,15 +405,21 @@
       const loopT = reduced ? 0.35 : (now % CYCLE_MS) / CYCLE_MS;
       const rotAngle = reduced ? 0.65 : (now / 18000) * Math.PI * 2; // Very slow 18s rotation
 
-      // Subtle column labels
+      // Subtle section labels
       ctx!.font = '500 12px "Satoshi", system-ui, sans-serif';
-      ctx!.fillStyle = '#7e8ba3';
-      ctx!.textAlign = 'left';
-      ctx!.fillText('Fuentes actuales', compact ? 16 : width * 0.055, 28);
-      ctx!.textAlign = 'center';
-      ctx!.fillText('Integración y señal', width * 0.5, 28);
-      ctx!.textAlign = 'right';
-      ctx!.fillText('Operación conectada', compact ? width - 16 : width * 0.945, 28);
+      ctx!.fillStyle = '#8896b0';
+      if (compact) {
+        ctx!.textAlign = 'center';
+        ctx!.fillText('Fuentes actuales', width * 0.5, 22);
+        ctx!.fillText('Operación conectada', width * 0.5, height - 14);
+      } else {
+        ctx!.textAlign = 'left';
+        ctx!.fillText('Fuentes actuales', width * 0.055, 28);
+        ctx!.textAlign = 'center';
+        ctx!.fillText('Integración y señal', width * 0.5, 28);
+        ctx!.textAlign = 'right';
+        ctx!.fillText('Operación conectada', width * 0.945, 28);
+      }
 
       let coreGlow = 0;
 
@@ -402,20 +428,24 @@
         const a = getNodePos(nodeMap.get(link.from)!);
         const b = getNodePos(nodeMap.get(link.to)!);
         const active = isLinkActive(link);
-        const midX = (a.x + b.x) / 2;
+
+        const cx1 = compact ? a.x : (a.x + b.x) / 2;
+        const cy1 = compact ? (a.y + b.y) / 2 : a.y;
+        const cx2 = compact ? b.x : (a.x + b.x) / 2;
+        const cy2 = compact ? (a.y + b.y) / 2 : b.y;
 
         ctx!.beginPath();
         ctx!.moveTo(a.x, a.y);
-        ctx!.bezierCurveTo(midX, a.y, midX, b.y, b.x, b.y);
+        ctx!.bezierCurveTo(cx1, cy1, cx2, cy2, b.x, b.y);
 
         if (active) {
           ctx!.strokeStyle =
             link.from === 'core'
-              ? 'rgba(201, 162, 39, 0.34)'
-              : 'rgba(116, 146, 194, 0.28)';
+              ? 'rgba(212, 175, 55, 0.38)'
+              : 'rgba(130, 160, 212, 0.30)';
           ctx!.lineWidth = 1.5;
         } else {
-          ctx!.strokeStyle = 'rgba(238, 241, 247, 0.05)';
+          ctx!.strokeStyle = 'rgba(242, 245, 250, 0.06)';
           ctx!.lineWidth = 1;
         }
         ctx!.stroke();
@@ -424,22 +454,21 @@
         if (active && !reduced) {
           const t = (loopT + link.phaseOffset) % 1;
           const isSignal = link.from === 'core';
-          const pt = bezierPoint(a.x, a.y, midX, a.y, midX, b.y, b.x, b.y, t);
+          const pt = bezierPoint(a.x, a.y, cx1, cy1, cx2, cy2, b.x, b.y, t);
           const tailT = Math.max(0, t - 0.14);
-          const tailPt = bezierPoint(a.x, a.y, midX, a.y, midX, b.y, b.x, b.y, tailT);
+          const tailPt = bezierPoint(a.x, a.y, cx1, cy1, cx2, cy2, b.x, b.y, tailT);
 
-          // Pulse proximity boosts 3D core glow softly when arriving/leaving
           if (link.to === 'core' && t > 0.85) {
             coreGlow = Math.max(coreGlow, (t - 0.85) / 0.15);
           }
 
           const grad = ctx!.createLinearGradient(tailPt.x, tailPt.y, pt.x, pt.y);
           if (isSignal) {
-            grad.addColorStop(0, 'rgba(201, 162, 39, 0)');
-            grad.addColorStop(1, 'rgba(224, 190, 82, 0.92)');
+            grad.addColorStop(0, 'rgba(212, 175, 55, 0)');
+            grad.addColorStop(1, 'rgba(236, 201, 92, 0.94)');
           } else {
-            grad.addColorStop(0, 'rgba(116, 146, 194, 0)');
-            grad.addColorStop(1, 'rgba(164, 192, 236, 0.88)');
+            grad.addColorStop(0, 'rgba(130, 160, 212, 0)');
+            grad.addColorStop(1, 'rgba(176, 204, 245, 0.9)');
           }
 
           ctx!.beginPath();
@@ -452,7 +481,7 @@
 
           ctx!.beginPath();
           ctx!.arc(pt.x, pt.y, isSignal ? 3.5 : 3, 0, Math.PI * 2);
-          ctx!.fillStyle = isSignal ? '#e0be52' : '#a4c0ec';
+          ctx!.fillStyle = isSignal ? '#ecc95c' : '#b0ccf5';
           ctx!.fill();
         }
       }
@@ -464,78 +493,80 @@
         const isSelected = node.id === selectedNodeId || node.id === hoveredNodeId;
 
         if (node.col === 'core') {
-          const coreR = compact ? 36 : 52;
+          const coreR = compact ? 38 : 52;
           draw3DCore(ctx!, x, y - 6, coreR, rotAngle, coreGlow);
 
           ctx!.font = '700 13.5px "Cabinet Grotesk", system-ui, sans-serif';
-          ctx!.fillStyle = '#eef1f7';
+          ctx!.fillStyle = '#f2f5fa';
           ctx!.textAlign = 'center';
-          ctx!.fillText(node.label, x, y + coreR + 18);
+          ctx!.fillText(node.label, x, y + coreR + 16);
           if (!compact) {
             ctx!.font = '400 11.5px "Satoshi", system-ui, sans-serif';
-            ctx!.fillStyle = '#9aa5ba';
-            ctx!.fillText(node.sub, x, y + coreR + 35);
+            ctx!.fillStyle = '#aeb9ce';
+            ctx!.fillText(node.sub, x, y + coreR + 33);
           }
           continue;
         }
 
-        const boxW = compact ? 112 : 196;
-        const boxH = compact ? 46 : 58;
+        const boxW = compact ? Math.min(162, width * 0.43) : 196;
+        const boxH = compact ? 44 : 58;
         const bx = x - boxW / 2;
         const by = y - boxH / 2;
 
         ctx!.beginPath();
         ctx!.roundRect(bx, by, boxW, boxH, 9);
-        ctx!.fillStyle = active ? '#0d111b' : '#090c14';
+        ctx!.fillStyle = active ? '#111828' : '#0c111d';
         ctx!.fill();
         ctx!.strokeStyle = isSelected
-          ? '#c9a227'
+          ? '#d4af37'
           : active
             ? node.col === 'target'
-              ? 'rgba(201, 162, 39, 0.38)'
-              : 'rgba(238, 241, 247, 0.18)'
-            : 'rgba(238, 241, 247, 0.06)';
+              ? 'rgba(212, 175, 55, 0.44)'
+              : 'rgba(242, 245, 250, 0.20)'
+            : 'rgba(242, 245, 250, 0.06)';
         ctx!.lineWidth = isSelected ? 1.6 : 1;
         ctx!.stroke();
 
         // Connection port dot
-        const portX = node.col === 'source' ? bx + boxW : bx;
+        const portX = compact ? x : node.col === 'source' ? bx + boxW : bx;
+        const portY = compact ? (node.col === 'source' ? by + boxH : by) : y;
         ctx!.beginPath();
-        ctx!.arc(portX, y, 3, 0, Math.PI * 2);
+        ctx!.arc(portX, portY, 3, 0, Math.PI * 2);
         ctx!.fillStyle = active
           ? node.col === 'target'
-            ? '#c9a227'
-            : '#7492c2'
-          : 'rgba(238, 241, 247, 0.15)';
+            ? '#d4af37'
+            : '#82a0d4'
+          : 'rgba(242, 245, 250, 0.15)';
         ctx!.fill();
 
-        // Icon badge inside node (desktop)
         const iconColor = active
           ? node.col === 'target'
-            ? '#d8b649'
-            : '#9ab8e8'
-          : '#56627a';
+            ? '#e4c158'
+            : '#a8c2ec'
+          : '#5c6984';
 
-        if (!compact && node.icon) {
+        if (node.icon) {
+          const iconBox = compact ? 24 : 32;
+          const iconX = bx + (compact ? 8 : 11);
           ctx!.beginPath();
-          ctx!.roundRect(bx + 11, y - 16, 32, 32, 6);
-          ctx!.fillStyle = '#090c14';
+          ctx!.roundRect(iconX, y - iconBox / 2, iconBox, iconBox, 6);
+          ctx!.fillStyle = '#0d1322';
           ctx!.fill();
-          ctx!.strokeStyle = 'rgba(238, 241, 247, 0.08)';
+          ctx!.strokeStyle = 'rgba(242, 245, 250, 0.09)';
           ctx!.lineWidth = 1;
           ctx!.stroke();
-          drawNodeIcon(ctx!, node.icon, bx + 27, y, iconColor);
+          drawNodeIcon(ctx!, node.icon, iconX + iconBox / 2, y, iconColor);
         }
 
-        const textX = compact ? bx + 10 : bx + 53;
+        const textX = bx + (compact ? 38 : 53);
         ctx!.textAlign = 'left';
-        ctx!.font = `700 ${compact ? 11 : 13}px "Cabinet Grotesk", system-ui, sans-serif`;
-        ctx!.fillStyle = active ? '#eef1f7' : '#69758d';
-        ctx!.fillText(node.label, textX, by + (compact ? 27 : 25));
+        ctx!.font = `700 ${compact ? 11.5 : 13}px "Cabinet Grotesk", system-ui, sans-serif`;
+        ctx!.fillStyle = active ? '#f2f5fa' : '#6e7b96';
+        ctx!.fillText(compact ? node.compactLabel : node.label, textX, by + (compact ? 26 : 25));
 
         if (!compact) {
           ctx!.font = '400 11.5px "Satoshi", system-ui, sans-serif';
-          ctx!.fillStyle = active ? '#9aa5ba' : '#4f5a70';
+          ctx!.fillStyle = active ? '#aeb9ce' : '#525f7a';
           ctx!.fillText(node.sub, textX, by + 43);
         }
       }
@@ -550,11 +581,11 @@
       for (const node of NODES) {
         const { x, y } = getNodePos(node);
         if (node.col === 'core') {
-          const r = compact ? 42 : 58;
+          const r = compact ? 44 : 58;
           if (Math.hypot(mx - x, my - y) <= r) return node.id;
         } else {
-          const bw = compact ? 112 : 196;
-          const bh = compact ? 46 : 58;
+          const bw = compact ? Math.min(162, width * 0.43) : 196;
+          const bh = compact ? 44 : 58;
           if (mx >= x - bw / 2 && mx <= x + bw / 2 && my >= y - bh / 2 && my <= y + bh / 2) {
             return node.id;
           }
@@ -619,10 +650,13 @@
     );
     io.observe(root);
 
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
+    const ro = new ResizeObserver(() => {
+      requestAnimationFrame(resize);
+    });
+    ro.observe(root);
 
     resize();
+    root.classList.add('is-ready');
     startLoop();
 
     window.addEventListener('pagehide', () => {
@@ -689,21 +723,97 @@
   }
 
   .topo-shell {
+    position: relative;
     background-color: var(--surface-inset);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     overflow: hidden;
   }
 
+  .topo-skeleton {
+    position: absolute;
+    inset: 0;
+    padding: 2.5rem 2.25rem;
+    display: grid;
+    grid-template-columns: 190px 1fr 190px;
+    align-items: center;
+    gap: 1.5rem;
+    pointer-events: none;
+    transition: opacity 280ms var(--ease-std);
+  }
+
+  .topo-shell.is-ready .topo-skeleton {
+    opacity: 0;
+  }
+
+  .topo-skeleton__col {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .topo-skeleton__col span {
+    display: block;
+    height: 54px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+  }
+
+  .topo-skeleton__core {
+    justify-self: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+  }
+
   .topo-canvas {
+    position: relative;
     display: block;
     width: 100%;
     height: 460px;
+    opacity: 0;
+    transition: opacity 280ms var(--ease-std);
+  }
+
+  .topo-shell.is-ready .topo-canvas {
+    opacity: 1;
   }
 
   @media (max-width: 680px) {
+    .topo-controls {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topo-btn {
+      text-align: center;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .topo-skeleton {
+      padding: 2rem 1rem;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .topo-skeleton__col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .topo-skeleton__col span {
+      height: 44px;
+    }
+
+    .topo-skeleton__core {
+      width: 74px;
+      height: 74px;
+    }
+
     .topo-canvas {
-      height: 380px;
+      height: 500px;
     }
   }
 </style>

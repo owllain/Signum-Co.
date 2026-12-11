@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export interface FuzzyTextProps {
-  children: React.ReactNode;
+  text?: string;
+  children?: React.ReactNode;
   fontSize?: number | string;
   fontWeight?: string | number;
   fontFamily?: string;
@@ -27,6 +28,7 @@ export interface FuzzyTextProps {
 }
 
 const FuzzyText: React.FC<FuzzyTextProps> = ({
+  text: textProp,
   children,
   fontSize = 'clamp(5.5rem, 16vw, 11rem)',
   fontWeight = 700,
@@ -52,6 +54,7 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
   className = '',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement & { cleanupFuzzyText?: () => void }>(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let animationFrameId = 0;
@@ -89,7 +92,11 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
         document.body.removeChild(temp);
       }
 
-      const text = React.Children.toArray(children).join('');
+      const text =
+        textProp ??
+        (typeof children === 'string' || typeof children === 'number'
+          ? String(children)
+          : '404');
 
       if (document.fonts?.ready) {
         await document.fonts.ready;
@@ -195,8 +202,11 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 
       if (reducedMotion) {
         drawStatic();
+        setReady(true);
         return;
       }
+
+      setReady(true);
 
       const run = (timestamp: number) => {
         if (isCancelled) return;
@@ -358,6 +368,7 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
       canvas?.cleanupFuzzyText?.();
     };
   }, [
+    textProp,
     children,
     fontSize,
     fontWeight,
@@ -383,13 +394,31 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
   ]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className={className}
-      role="img"
-      aria-label={String(children)}
-      style={{ display: 'block', maxWidth: '100%', height: 'auto' }}
-    />
+    <div style={{ position: 'relative', display: 'inline-block', maxWidth: '100%' }}>
+      {!ready && (
+        <div
+          className="skeleton-pulse"
+          aria-hidden="true"
+          style={{
+            width: '220px',
+            height: '112px',
+            borderRadius: '10px',
+            border: '1px solid rgba(242,245,250,0.10)',
+          }}
+        />
+      )}
+      <canvas
+        ref={canvasRef}
+        className={className}
+        role="img"
+        aria-label={textProp ?? (typeof children === 'string' ? children : '404')}
+        style={{
+          display: ready ? 'block' : 'none',
+          maxWidth: '100%',
+          height: 'auto',
+        }}
+      />
+    </div>
   );
 };
 

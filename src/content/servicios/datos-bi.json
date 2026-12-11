@@ -1,26 +1,32 @@
 {
   "order": 1,
   "slug": "datos-bi",
-  "name": "Ingeniería de datos e inteligencia comercial",
+  "name": "Datos e inteligencia comercial",
   "shortTitle": "Datos y BI",
-  "summary": "Centralizamos sus fuentes dispersas en un modelo único y confiable para que finanzas, ventas y gerencia trabajen sobre los mismos números.",
-  "problem": "Hojas de cálculo manuales que se contradicen cada lunes y campañas cuya contribución real a ventas nadie puede comprobar.",
+  "summary": "Ordenamos la información de ventas, finanzas y marketing en un solo tablero claro para que decida con confianza cada semana y haga crecer su negocio.",
+  "problem": "Cuando cada departamento maneja sus propias hojas de cálculo, la gerencia pierde horas cada semana tratando de cuadrar cifras que no coinciden e invierte en campañas sin saber cuáles realmente generan ventas.",
+  "problemSymptoms": [
+    "Reuniones de cierre donde ventas y finanzas presentan números distintos",
+    "Horas invertidas cada lunes consolidando reportes a mano en Excel",
+    "Presupuesto de marketing sin claridad sobre qué canal trae clientes rentables"
+  ],
+  "businessImpact": "Su equipo recupera horas de trabajo manual, ve el margen y las ventas en tiempo real y dirige la inversión únicamente hacia lo que genera resultados.",
   "capabilities": [
-    "Almacenes de datos y modelado dimensional en SQL, Snowflake o Dataverse",
-    "Tableros ejecutivos en Power BI, Tableau o Looker Studio con actualización automática",
-    "Medición de punta a punta con GA4, Tag Manager y atribución multicanal",
-    "Reglas de calidad, conciliación financiera y gobierno de datos maestros"
+    "Tableros ejecutivos actualizados solos para ver ingresos, margen y metas en minutos",
+    "Conexión clara entre campañas digitales, consultas y ventas cerradas",
+    "Unificación de datos dispersos en una base confiable para toda la empresa",
+    "Alertas tempranas cuando un indicador clave se desvía del objetivo"
   ],
   "pipeline": [
-    { "step": "Auditoría de fuentes", "detail": "Inventario de ERP, CRM, web y hojas críticas" },
-    { "step": "Modelo central", "detail": "Limpieza, relaciones y KPIs consensuados" },
-    { "step": "Tablero vivo", "detail": "Refresco programado y alertas de desvío" },
-    { "step": "Transferencia", "detail": "Documentación y gobierno en manos de su equipo" }
+    { "step": "Diagnóstico", "detail": "Revisamos qué reportes frenan hoy a su equipo" },
+    { "step": "Orden y modelo", "detail": "Unificamos cifras y definimos indicadores claros" },
+    { "step": "Tablero vivo", "detail": "Información actualizada automáticamente cada día" },
+    { "step": "Autonomía", "detail": "Capacitación y control total en manos de su empresa" }
   ],
   "outcomes": [
-    { "label": "Fuente de verdad", "value": "Única y auditable" },
-    { "label": "Actualización", "value": "Automática diaria" },
-    { "label": "Propiedad", "value": "100% del cliente" }
+    { "label": "Claridad ejecutiva", "value": "Una sola versión" },
+    { "label": "Tiempo en reportes", "value": "Actualización automática" },
+    { "label": "Propiedad", "value": "100% de su empresa" }
   ],
-  "stack": "SQL, Python, Snowflake, BigQuery, Dataverse, Power BI, Looker Studio, GA4"
+  "stack": "Power BI, Looker Studio, Tableau, SQL, Snowflake, Dataverse, GA4"
 }
