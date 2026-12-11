@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
+import ServiceSignalCanvas from './ServiceSignalCanvas';
 
 export interface ServiceItem {
   order: number;
@@ -18,189 +19,6 @@ export interface ServiceItem {
 
 interface Props {
   services: ServiceItem[];
-}
-
-const SIGNAL_META: Record<string, { targetLabel: string; caption: string }> = {
-  'datos-bi': {
-    targetLabel: 'Base de datos',
-    caption: 'Su operación conectada a cifras claras en tiempo real',
-  },
-  'software-medida': {
-    targetLabel: 'Software',
-    caption: 'Herramientas diseñadas alrededor de cómo trabaja su equipo',
-  },
-  'automatizacion-rpa': {
-    targetLabel: 'Automatización',
-    caption: 'Flujos continuos que eliminan la doble digitación',
-  },
-  'ia-aplicada': {
-    targetLabel: 'IA privada',
-    caption: 'Respuestas y resúmenes inmediatos sobre su información',
-  },
-};
-
-function TargetServiceIcon({ slug }: { slug: string }) {
-  switch (slug) {
-    case 'datos-bi':
-      return (
-        <g stroke="#e4c158" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <ellipse cx="120" cy="248" rx="15" ry="5.5" />
-          <path d="M105 248v20c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5v-20" />
-          <path d="M105 258c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5" />
-        </g>
-      );
-    case 'software-medida':
-      return (
-        <g stroke="#e4c158" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="103" y="244" width="34" height="28" rx="4" />
-          <line x1="103" y1="252" x2="137" y2="252" />
-          <path d="M113 259l-4 4 4 4" />
-          <path d="M127 259l4 4-4 4" />
-          <line x1="122" y1="258" x2="118" y2="268" />
-        </g>
-      );
-    case 'automatizacion-rpa':
-      return (
-        <g stroke="#e4c158" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M132 252a13.5 13.5 0 1 0 1.2 11" />
-          <polyline points="128 246 133.5 252 127 255.5" />
-          <circle cx="120" cy="258" r="3.6" fill="#e4c158" stroke="none" />
-        </g>
-      );
-    case 'ia-aplicada':
-    default:
-      return (
-        <g stroke="#e4c158" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M120 241c0 10 6.5 17 17 17-10.5 0-17 7-17 17 0-10-6.5-17-17-17 10.5 0 17-7 17-17Z" />
-          <circle cx="120" cy="258" r="2.8" fill="#e4c158" stroke="none" />
-        </g>
-      );
-  }
-}
-
-function SidebarSignalVisual({ slug }: { slug: string }) {
-  const meta = SIGNAL_META[slug] ?? SIGNAL_META['datos-bi'];
-
-  return (
-    <div className="hidden lg:flex lg:flex-1 lg:flex-col lg:justify-between rounded-[10px] border border-[rgba(242,245,250,0.10)] bg-[#0d1322] p-5">
-      <div className="flex flex-1 items-center justify-center">
-        <svg
-          viewBox="0 0 240 326"
-          className="block h-full max-h-[360px] w-full"
-          role="img"
-          aria-label={`Animación de señal desde estación de trabajo hacia ${meta.targetLabel}`}
-        >
-          <defs>
-            <linearGradient id="sig-v-beam" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#5673a3" stopOpacity="0.30" />
-              <stop offset="55%" stopColor="#d4af37" stopOpacity="0.82" />
-              <stop offset="100%" stopColor="#ecc95c" stopOpacity="0.95" />
-            </linearGradient>
-          </defs>
-
-          {/* Subtle central orbital rings behind the vertical flow */}
-          <circle cx="120" cy="158" r="46" fill="none" stroke="rgba(242,245,250,0.05)" strokeWidth="1" />
-          <circle cx="120" cy="158" r="26" fill="none" stroke="rgba(212,175,55,0.18)" strokeWidth="1" />
-          <circle cx="120" cy="158" r="4" fill="#d4af37" opacity="0.7" />
-
-          {/* Vertical signal conduits: PC -> Center -> Dynamic Service Icon */}
-          <path
-            d="M 120 92 L 120 226"
-            fill="none"
-            stroke="url(#sig-v-beam)"
-            strokeWidth="1.6"
-            strokeDasharray="3 5"
-          />
-          <path
-            d="M 110 92 C 74 134, 74 184, 110 226"
-            fill="none"
-            stroke="rgba(212,175,55,0.22)"
-            strokeWidth="1.15"
-          />
-          <path
-            d="M 130 92 C 166 134, 166 184, 130 226"
-            fill="none"
-            stroke="rgba(86,115,163,0.28)"
-            strokeWidth="1.15"
-          />
-
-          {/* Calm continuous downward pulses */}
-          <circle r="3.6" fill="#ecc95c">
-            <animateMotion dur="3.6s" repeatCount="indefinite" path="M 120 92 L 120 226" />
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.14;0.86;1" dur="3.6s" repeatCount="indefinite" />
-          </circle>
-          <circle r="2.6" fill="#e4c158">
-            <animateMotion dur="4.6s" begin="1.1s" repeatCount="indefinite" path="M 110 92 C 74 134, 74 184, 110 226" />
-            <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.15;0.85;1" dur="4.6s" repeatCount="indefinite" />
-          </circle>
-          <circle r="2.4" fill="#92b2e4">
-            <animateMotion dur="5.0s" begin="2.1s" repeatCount="indefinite" path="M 130 92 C 166 134, 166 184, 130 226" />
-            <animate attributeName="opacity" values="0;0.85;0.85;0" keyTimes="0;0.15;0.85;1" dur="5.0s" repeatCount="indefinite" />
-          </circle>
-
-          {/* Top Node: PC / Workstation */}
-          <g>
-            <text
-              x="120"
-              y="18"
-              textAnchor="middle"
-              fill="#8896b0"
-              fontSize="11"
-              fontWeight="500"
-              fontFamily="Satoshi, system-ui, sans-serif"
-            >
-              Su equipo
-            </text>
-            <rect
-              x="88"
-              y="28"
-              width="64"
-              height="64"
-              rx="12"
-              fill="#111828"
-              stroke="rgba(242,245,250,0.18)"
-              strokeWidth="1.25"
-            />
-            <g stroke="#f2f5fa" strokeWidth="1.75" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="104" y="45" width="32" height="21" rx="2.8" />
-              <line x1="113" y1="73" x2="127" y2="73" />
-              <line x1="120" y1="66" x2="120" y2="73" />
-            </g>
-          </g>
-
-          {/* Bottom Node: Dynamic Target Icon per selected service */}
-          <g>
-            <rect
-              x="88"
-              y="226"
-              width="64"
-              height="64"
-              rx="12"
-              fill="#111828"
-              stroke="rgba(212,175,55,0.58)"
-              strokeWidth="1.4"
-            />
-            <TargetServiceIcon slug={slug} />
-            <text
-              x="120"
-              y="312"
-              textAnchor="middle"
-              fill="#e4c158"
-              fontSize="11.5"
-              fontWeight="600"
-              fontFamily="Satoshi, system-ui, sans-serif"
-            >
-              {meta.targetLabel}
-            </text>
-          </g>
-        </svg>
-      </div>
-
-      <p className="mt-3 border-t border-[rgba(242,245,250,0.08)] pt-3 text-center text-[0.82rem] leading-snug text-[#aeb9ce]">
-        {meta.caption}
-      </p>
-    </div>
-  );
 }
 
 export default function ServiceExplorer({ services }: Props) {
@@ -276,8 +94,8 @@ export default function ServiceExplorer({ services }: Props) {
             })}
           </div>
 
-          {/* Dynamic PC -> Service Icon Signal Animation (fills sidebar cleanly on desktop, compact preview on mobile) */}
-          <SidebarSignalVisual slug={active.slug} />
+          {/* Full-height 3D isometric interactive architecture canvas (desktop only) */}
+          <ServiceSignalCanvas slug={active.slug} />
         </div>
 
         {/* Unified darker inset detail panel */}
